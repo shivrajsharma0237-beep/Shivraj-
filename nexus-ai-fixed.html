@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS AI — V10000 | 300+ Superpowers | Claude + Grok</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Cabinet+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+
+:root{
+  --bg:#020408;
+  --bg1:#050810;
+  --bg2:#080c18;
+  --glass:rgba(255,255,255,0.025);
+  --glass2:rgba(255,255,255,0.05);
+  --glass3:rgba(255,255,255,0.08);
+  --border:rgba(255,255,255,0.06);
+  --border2:rgba(255,255,255,0.11);
+  --text:#dde8f5;
+  --text2:#7a96b8;
+  --text3:#3d5570;
+  --a:#6c5ce7;
+  --b:#00cec9;
+  --c:#fd79a8;
+  --d:#fdcb6e;
+  --e:#00b894;
+  --f:#e17055;
+  --grok:#ff6b35;
+  --grok2:#ff8c42;
+  --claude-c:#6c5ce7;
+  --sidebar:285px;
+  --topbar:60px;
+  --r:14px;
+  --r-sm:9px;
+  --font:'Cabinet Grotesk',sans-serif;
+  --mono:'DM Mono',monospace;
+  --display:'Syne',sans-serif;
+  --serif:'Instrument Serif',serif;
+}
+
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;overflow-x:hidden;cursor:none;}
+
+/* NOISE */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:0.7;}
+
+/* AURORA */
+#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+.ab{position:absolute;border-radius:50%;filter:blur(110px);animation:af 22s ease-in-out infinite;}
+.ab:nth-child(1){width:700px;height:700px;background:radial-gradient(circle,rgba(108,92,231,0.18),transparent);top:-180px;left:-120px;}
+.ab:nth-child(2){width:600px;height:600px;background:radial-gradient(circle,rgba(0,206,201,0.14),transparent);top:25%;right:-180px;animation-delay:-8s;}
+.ab:nth-child(3){width:520px;height:520px;background:radial-gradient(circle,rgba(253,121,168,0.12),transparent);bottom:-80px;left:25%;animation-delay:-15s;}
+.ab:nth-child(4){width:400px;height:400px;background:radial-gradient(circle,rgba(0,184,148,0.12),transparent);top:55%;left:45%;animation-delay:-4s;}
+.ab:nth-child(5){width:350px;height:350px;background:radial-gradient(circle,rgba(255,107,53,0.1),transparent);top:30%;left:60%;animation-delay:-11s;}
+@keyframes af{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(35px,-25px) scale(1.07);}66%{transform:translate(-25px,35px) scale(0.95);}}
+
+/* CANVAS */
+#bgCanvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--b);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);box-shadow:0 0 16px var(--b),0 0 32px rgba(0,206,201,0.3);transition:background .15s,transform .08s;}
+#cur-ring{position:fixed;width:34px;height:34px;border:1.5px solid rgba(0,206,201,0.3);border-radius:50%;pointer-events:none;z-index:99998;transform:translate(-50%,-50%);transition:width .3s,height .3s,border-color .3s;}
+body.cH #cur{background:var(--c);box-shadow:0 0 20px var(--c);transform:translate(-50%,-50%) scale(1.8);}
+body.cH #cur-ring{width:48px;height:48px;border-color:rgba(253,121,168,0.35);}
+body.cC #cur{transform:translate(-50%,-50%) scale(0.4);}
+body.grok-mode #cur{background:var(--grok);box-shadow:0 0 16px var(--grok);}
+body.grok-mode #cur-ring{border-color:rgba(255,107,53,0.35);}
+
+/* LAYOUT */
+#app{display:flex;min-height:100vh;position:relative;z-index:1;}
+
+/* ══ SIDEBAR ══ */
+#sidebar{
+  position:fixed;left:0;top:0;width:var(--sidebar);height:100vh;
+  background:rgba(5,8,16,0.92);border-right:1px solid var(--border);
+  backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);
+  z-index:200;display:flex;flex-direction:column;overflow:hidden;
+  transition:transform .4s cubic-bezier(.16,1,.3,1);
+}
+#sidebar::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--a),var(--b),var(--c),var(--grok),transparent);animation:sl 4s linear infinite;}
+@keyframes sl{0%{opacity:.25}50%{opacity:1}100%{opacity:.25}}
+
+/* Logo */
+.sb-logo{padding:20px 18px 14px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.logo-text{font-family:var(--display);font-size:1.85rem;font-weight:800;letter-spacing:1px;background:linear-gradient(135deg,var(--a) 0%,var(--b) 40%,var(--grok) 80%,var(--c) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+.logo-v{font-family:var(--mono);font-size:0.62rem;background:linear-gradient(90deg,var(--grok),var(--d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:500;letter-spacing:1px;margin-top:2px;}
+.logo-sub{font-family:var(--mono);font-size:0.55rem;color:var(--text3);letter-spacing:3px;text-transform:uppercase;margin-top:5px;display:flex;align-items:center;gap:6px;}
+.logo-sub::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--e);box-shadow:0 0 8px var(--e);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* ENGINE SWITCHER */
+.engine-switcher{margin:10px 12px 6px;background:rgba(0,0,0,.3);border:1px solid var(--border2);border-radius:var(--r-sm);padding:10px;flex-shrink:0;}
+.engine-label{font-family:var(--mono);font-size:.52rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.engine-label .pulse-dot{width:5px;height:5px;border-radius:50%;background:var(--e);box-shadow:0 0 6px var(--e);animation:pulse 2s infinite;}
+.engine-tabs{display:flex;gap:4px;}
+.engine-tab{flex:1;padding:7px 4px;border-radius:7px;border:1px solid var(--border);background:rgba(0,0,0,.2);cursor:pointer;text-align:center;transition:all .22s;font-family:var(--mono);font-size:.58rem;color:var(--text3);}
+.engine-tab.active-claude{background:rgba(108,92,231,.15);border-color:rgba(108,92,231,.4);color:var(--a);box-shadow:0 0 14px rgba(108,92,231,.15);}
+.engine-tab.active-grok{background:rgba(255,107,53,.15);border-color:rgba(255,107,53,.4);color:var(--grok);box-shadow:0 0 14px rgba(255,107,53,.15);}
+.engine-tab:hover:not(.active-claude):not(.active-grok){color:var(--text);border-color:var(--border2);}
+.engine-icon{font-size:.9rem;display:block;margin-bottom:2px;}
+
+/* API section */
+.sb-api{margin:4px 12px 6px;padding:11px;background:linear-gradient(135deg,rgba(108,92,231,0.07),rgba(0,206,201,0.05));border:1px solid rgba(108,92,231,0.18);border-radius:var(--r-sm);flex-shrink:0;position:relative;overflow:hidden;}
+.sb-api::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--a),var(--b));}
+.sb-api.grok-mode{background:linear-gradient(135deg,rgba(255,107,53,0.09),rgba(255,140,66,0.05));border-color:rgba(255,107,53,0.25);}
+.sb-api.grok-mode::before{background:linear-gradient(90deg,var(--grok),var(--grok2));}
+.sb-api-label{font-family:var(--mono);font-size:.53rem;color:var(--a);letter-spacing:2px;text-transform:uppercase;display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+.sb-api.grok-mode .sb-api-label{color:var(--grok);}
+.sb-api-label .g{font-size:.65rem;animation:pulse 2s infinite;}
+.ai-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid rgba(108,92,231,0.25);border-radius:6px;
+  padding:4px 10px;font-family:var(--mono);font-size:0.58rem;color:var(--b);
+  margin-bottom:9px;background:linear-gradient(135deg,rgba(108,92,231,.12),rgba(0,206,201,.08));
+}
+.grok-badge{background:linear-gradient(135deg,rgba(255,107,53,.12),rgba(255,140,66,.08));border-color:rgba(255,107,53,.25);color:var(--grok);}
+.ai-badge::before{content:'●';color:var(--e);font-size:0.5rem;animation:pulse 2s infinite;}
+.sb-api-row{display:flex;gap:6px;}
+.sb-api-field{flex:1;background:rgba(0,0,0,0.3);border:1px solid var(--border2);border-radius:7px;color:var(--text);padding:7px 11px;font-family:var(--mono);font-size:0.68rem;outline:none;transition:all .2s;min-width:0;}
+.sb-api-field:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(0,206,201,0.08);}
+.sb-api.grok-mode .sb-api-field:focus{border-color:var(--grok);box-shadow:0 0 0 3px rgba(255,107,53,.08);}
+.sb-api-field::placeholder{color:var(--text3);}
+.sb-api-btn{background:linear-gradient(135deg,var(--a),var(--b));border:none;border-radius:7px;color:#fff;font-family:var(--font);font-weight:800;font-size:0.63rem;padding:7px 12px;cursor:pointer;white-space:nowrap;transition:all .2s;letter-spacing:0.3px;}
+.sb-api.grok-mode .sb-api-btn{background:linear-gradient(135deg,var(--grok),var(--grok2));}
+.sb-api-btn:hover{box-shadow:0 0 20px rgba(0,206,201,0.4);transform:translateY(-1px);}
+.sb-api-status{font-family:var(--mono);font-size:.53rem;margin-top:7px;display:flex;align-items:center;gap:5px;color:var(--text3);}
+.sb-api-status .dot{width:5px;height:5px;border-radius:50%;background:var(--text3);}
+.sb-api-status.ok{color:var(--e);}
+.sb-api-status.ok .dot{background:var(--e);box-shadow:0 0 6px var(--e);animation:pulse 2s infinite;}
+
+/* Model selector */
+.model-row{display:flex;gap:4px;margin-top:8px;}
+.model-btn{flex:1;padding:5px 3px;background:rgba(0,0,0,.2);border:1px solid var(--border);border-radius:5px;color:var(--text3);font-family:var(--mono);font-size:0.5rem;cursor:pointer;transition:all .2s;text-align:center;line-height:1.4;}
+.model-btn.active{background:rgba(108,92,231,.18);border-color:var(--a);color:var(--a);}
+.model-btn.active-grok-model{background:rgba(255,107,53,.15);border-color:var(--grok);color:var(--grok);}
+.model-btn:hover{color:var(--text);}
+
+/* Search */
+.sb-search{padding:0 12px 8px;flex-shrink:0;}
+.sb-si{display:flex;align-items:center;gap:7px;background:rgba(0,0,0,.22);border:1px solid var(--border);border-radius:9px;padding:8px 12px;transition:all .2s;}
+.sb-si:focus-within{border-color:rgba(108,92,231,.35);box-shadow:0 0 0 3px rgba(108,92,231,.05);}
+.sb-si input{background:none;border:none;color:var(--text);font-family:var(--font);font-size:0.8rem;outline:none;width:100%;}
+.sb-si input::placeholder{color:var(--text3);}
+.sb-si-ico{color:var(--text3);font-size:0.8rem;}
+
+/* Nav */
+.sb-nav{flex:1;overflow-y:auto;padding:5px 8px;scrollbar-width:thin;scrollbar-color:rgba(108,92,231,.12) transparent;}
+.sb-section-label{font-family:var(--mono);font-size:.54rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;padding:9px 8px 4px;}
+.nav-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:all .2s;margin-bottom:1px;position:relative;overflow:hidden;color:var(--text3);font-size:0.8rem;font-weight:600;}
+.nav-item::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity .2s;background:linear-gradient(90deg,rgba(108,92,231,.08),transparent);}
+.nav-item:hover{color:var(--text);}
+.nav-item:hover::before{opacity:1;}
+.nav-item.active{color:var(--a);background:rgba(108,92,231,.07);}
+.nav-item.active::after{content:'';position:absolute;right:0;top:20%;bottom:20%;width:2px;background:var(--a);border-radius:2px;box-shadow:0 0 8px var(--a);}
+.nav-icon{font-size:.95rem;flex-shrink:0;}
+.nav-count{margin-left:auto;background:rgba(255,255,255,.04);border-radius:4px;padding:1px 6px;font-family:var(--mono);font-size:.57rem;color:var(--text3);}
+
+/* Sidebar bottom */
+.sb-bottom{padding:10px 14px;border-top:1px solid var(--border);flex-shrink:0;}
+.sb-ver{font-family:var(--mono);font-size:0.54rem;color:var(--text3);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.sb-ver .v{color:var(--grok);font-weight:700;}
+.sb-ver .pw{color:var(--b);}
+.sb-dual-badge{margin-top:6px;padding:5px 8px;background:linear-gradient(135deg,rgba(108,92,231,.08),rgba(255,107,53,.08));border:1px solid rgba(255,255,255,.08);border-radius:5px;font-family:var(--mono);font-size:0.52rem;color:var(--text2);text-align:center;display:flex;align-items:center;justify-content:center;gap:6px;}
+
+/* ══ MAIN ══ */
+#main{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* TOPBAR */
+#topbar{position:sticky;top:0;height:var(--topbar);background:rgba(2,4,8,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);z-index:100;display:flex;align-items:center;padding:0 28px;gap:12px;}
+.tb-title{font-family:var(--display);font-size:1.3rem;font-weight:800;letter-spacing:.5px;color:var(--text);flex:1;}
+.tb-sub{font-family:var(--font);font-size:.75rem;font-weight:500;color:var(--text3);margin-left:6px;letter-spacing:0;}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tb-pill{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;padding:5px 12px;font-family:var(--mono);font-size:.62rem;color:var(--text2);}
+.tb-api-badge{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:7px;padding:4px 11px;cursor:pointer;transition:all .2s;}
+.tb-api-badge.ok-claude{border-color:rgba(108,92,231,.3);background:rgba(108,92,231,.06);}
+.tb-api-badge.ok-claude .tb-dot{background:var(--a);box-shadow:0 0 6px var(--a);animation:pulse 2s infinite;}
+.tb-api-badge.ok-claude .tb-lbl{color:var(--a);}
+.tb-api-badge.ok-grok{border-color:rgba(255,107,53,.3);background:rgba(255,107,53,.06);}
+.tb-api-badge.ok-grok .tb-dot{background:var(--grok);box-shadow:0 0 6px var(--grok);animation:pulse 2s infinite;}
+.tb-api-badge.ok-grok .tb-lbl{color:var(--grok);}
+.tb-dot{width:5px;height:5px;border-radius:50%;background:var(--text3);}
+.tb-lbl{font-family:var(--mono);font-size:.58rem;color:var(--text3);white-space:nowrap;}
+.tb-fav{background:rgba(253,203,110,.06);border:1px solid rgba(253,203,110,.14);border-radius:7px;color:var(--d);padding:5px 12px;font-size:.72rem;font-family:var(--font);font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:4px;}
+.tb-fav:hover{background:rgba(253,203,110,.1);}
+.tb-fav.active{background:rgba(253,203,110,.1);border-color:rgba(253,203,110,.3);}
+.tb-menu{display:none;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:7px;padding:5px 11px;cursor:pointer;transition:all .2s;color:var(--text2);font-size:1.1rem;line-height:1;}
+.tb-menu:hover{background:rgba(255,255,255,.07);}
+
+/* ENGINE INDICATOR IN TOPBAR */
+.tb-engine{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:7px;padding:4px 9px;font-family:var(--mono);font-size:.55rem;color:var(--text3);}
+.tb-engine.claude{border-color:rgba(108,92,231,.25);color:var(--a);}
+.tb-engine.grok{border-color:rgba(255,107,53,.25);color:var(--grok);}
+
+/* ══ HERO ══ */
+#hero{padding:52px 32px 40px;position:relative;overflow:hidden;}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(108,92,231,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(108,92,231,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);pointer-events:none;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:.62rem;color:var(--b);letter-spacing:2px;text-transform:uppercase;padding:5px 13px;background:rgba(0,206,201,.06);border:1px solid rgba(0,206,201,.14);border-radius:20px;margin-bottom:20px;}
+.hero-tag::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--b);box-shadow:0 0 8px var(--b);animation:pulse 2s infinite;}
+.hero-h{font-family:var(--display);font-size:clamp(3rem,7.5vw,6.5rem);line-height:.92;letter-spacing:1px;margin-bottom:20px;font-weight:800;}
+.hero-h .l1{display:block;color:var(--text);}
+.hero-h .l2{display:block;background:linear-gradient(110deg,var(--a) 0%,var(--b) 30%,var(--grok) 60%,var(--c) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 100%;animation:gs 6s ease-in-out infinite;}
+@keyframes gs{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-p{font-family:var(--serif);font-style:italic;color:var(--text2);font-size:1rem;line-height:1.7;max-width:520px;margin-bottom:28px;}
+.hero-stats{display:flex;gap:0;flex-wrap:wrap;margin-bottom:26px;}
+.hstat{padding:16px 22px;border:1px solid var(--border);position:relative;}
+.hstat:first-child{border-radius:var(--r) 0 0 var(--r);}
+.hstat:last-child{border-radius:0 var(--r) var(--r) 0;}
+.hstat+.hstat{border-left:none;}
+.hstat-n{font-family:var(--display);font-size:2.2rem;font-weight:800;letter-spacing:.5px;line-height:1;}
+.hstat-l{font-family:var(--mono);font-size:.54rem;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-top:3px;}
+
+/* Dual Engine Banner */
+.dual-engine-banner{
+  display:flex;align-items:center;gap:0;
+  margin-bottom:24px;border-radius:var(--r);overflow:hidden;
+  border:1px solid var(--border2);max-width:580px;
+}
+.deb-left{flex:1;padding:14px 18px;background:linear-gradient(135deg,rgba(108,92,231,.1),rgba(0,206,201,.06));display:flex;align-items:center;gap:10px;}
+.deb-divider{width:1px;background:var(--border2);align-self:stretch;}
+.deb-right{flex:1;padding:14px 18px;background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(255,140,66,.06));display:flex;align-items:center;gap:10px;}
+.deb-icon{font-size:1.4rem;}
+.deb-text{}
+.deb-title{font-size:.8rem;font-weight:700;color:var(--text);}
+.deb-sub{font-family:var(--mono);font-size:.55rem;margin-top:2px;}
+.deb-left .deb-sub{color:var(--b);}
+.deb-right .deb-sub{color:var(--grok);}
+.deb-tag{font-family:var(--mono);font-size:.5rem;padding:2px 7px;border-radius:4px;margin-top:4px;display:inline-block;}
+.deb-left .deb-tag{background:rgba(108,92,231,.15);border:1px solid rgba(108,92,231,.2);color:var(--a);}
+.deb-right .deb-tag{background:rgba(255,107,53,.15);border:1px solid rgba(255,107,53,.2);color:var(--grok);}
+
+/* Nudge */
+.hero-nudge{display:none;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(135deg,rgba(253,203,110,.06),rgba(225,112,85,.06));border:1px solid rgba(253,203,110,.18);border-radius:var(--r);margin-bottom:20px;max-width:520px;font-size:.8rem;}
+.hero-nudge.show{display:flex;}
+.nudge-ico{font-size:1.2rem;}
+.nudge-link{color:var(--b);text-decoration:none;font-weight:700;}
+.nudge-link:hover{text-decoration:underline;}
+.nudge-link-grok{color:var(--grok);text-decoration:none;font-weight:700;}
+.nudge-link-grok:hover{text-decoration:underline;}
+
+/* ══ FEATURED ══ */
+#featured{padding:6px 32px 24px;overflow:hidden;}
+.feat-label{font-family:var(--mono);font-size:.56rem;color:var(--text3);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;}
+.feat-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
+.feat-strip::-webkit-scrollbar{display:none;}
+.feat-card{
+  flex-shrink:0;padding:14px 16px;
+  border:1px solid var(--border);
+  border-radius:var(--r-sm);cursor:pointer;
+  transition:all .22s;min-width:135px;
+  background:linear-gradient(135deg,var(--cc,rgba(108,92,231,.05)),transparent);
+}
+.feat-card:hover{transform:translateY(-3px);border-color:var(--border2);box-shadow:0 8px 30px rgba(0,0,0,.35);}
+.feat-emoji{font-size:1.5rem;display:block;margin-bottom:6px;}
+.feat-name{font-size:.75rem;font-weight:700;color:var(--text);margin-bottom:3px;line-height:1.2;}
+.feat-cat{font-family:var(--mono);font-size:.55rem;color:var(--text3);}
+
+/* ══ TOOLS ══ */
+#tools-area{padding:0 32px 60px;}
+.cat-section{margin-bottom:36px;}
+.sec-head{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.sec-ico{font-size:1.2rem;}
+.sec-name{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--text);letter-spacing:.5px;}
+.sec-cnt{font-family:var(--mono);font-size:.57rem;color:var(--text3);background:rgba(255,255,255,.04);padding:2px 8px;border-radius:4px;margin-left:auto;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;}
+
+/* Tool Card */
+.tc{
+  position:relative;padding:16px;
+  background:var(--glass);border:1px solid var(--border);
+  border-radius:var(--r-sm);cursor:pointer;transition:all .22s;
+  overflow:hidden;
+  animation:fadeUp .4s ease forwards;opacity:0;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.tc-shimmer{position:absolute;inset:0;background:linear-gradient(135deg,transparent 30%,rgba(255,255,255,.025) 50%,transparent 70%);opacity:0;transition:opacity .3s;transform:translateX(-100%);pointer-events:none;}
+.tc:hover{border-color:var(--border2);background:var(--glass2);transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.3);}
+.tc:hover .tc-shimmer{opacity:1;transform:translateX(100%);transition:transform .7s,opacity .3s;}
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
+.tc-emoji{font-size:1.4rem;}
+.tc-fav-btn{background:none;border:none;color:var(--text3);font-size:.85rem;cursor:pointer;padding:0;transition:all .2s;line-height:1;}
+.tc-fav-btn:hover,.tc-fav-btn.faved{color:var(--d);}
+.tc-name{font-size:.78rem;font-weight:700;color:var(--text);margin-bottom:4px;line-height:1.3;}
+.tc-desc{font-size:.7rem;color:var(--text2);line-height:1.4;margin-bottom:10px;}
+.tc-foot{display:flex;align-items:center;justify-content:space-between;}
+.tc-tag{font-family:var(--mono);font-size:.52rem;color:var(--text3);background:rgba(255,255,255,.04);padding:2px 7px;border-radius:4px;}
+.tc-arrow{color:var(--text3);font-size:.8rem;transition:transform .2s;opacity:.5;}
+.tc:hover .tc-arrow{transform:translateX(3px);opacity:1;}
+
+/* Empty */
+.empty-state{display:none;text-align:center;padding:80px 20px;}
+.empty-state.show{display:block;}
+.empty-emoji{font-size:3rem;margin-bottom:12px;}
+.empty-txt{font-size:.88rem;color:var(--text3);}
+
+/* ══ MODAL ══ */
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);z-index:500;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s;}
+#overlay.open{opacity:1;pointer-events:auto;}
+
+@media(min-width:700px){#overlay{align-items:center;}#modal{max-width:560px;border-radius:var(--r);max-height:88vh;}}
+
+#modal{
+  width:100%;background:var(--bg1);
+  border:1px solid var(--border2);
+  border-bottom:none;
+  border-radius:var(--r) var(--r) 0 0;
+  max-height:90vh;overflow-y:auto;
+  transform:translateY(40px);transition:transform .35s cubic-bezier(.16,1,.3,1);
+  scrollbar-width:thin;scrollbar-color:rgba(108,92,231,.15) transparent;
+}
+#modal.grok-modal{border-color:rgba(255,107,53,.2);}
+#overlay.open #modal{transform:translateY(0);}
+.modal-handle{width:36px;height:3px;background:var(--border2);border-radius:2px;margin:10px auto 0;}
+.modal-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px 14px;border-bottom:1px solid var(--border);}
+.modal-emoji-wrap{font-size:2rem;flex-shrink:0;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--glass2);border:1px solid var(--border);border-radius:10px;}
+.modal-info{flex:1;min-width:0;}
+.modal-title{font-family:var(--display);font-size:1.15rem;font-weight:700;color:var(--text);}
+.modal-desc{font-size:.75rem;color:var(--text2);margin-top:2px;}
+.modal-engine-badge{display:inline-flex;align-items:center;gap:4px;font-family:var(--mono);font-size:.5rem;padding:3px 8px;border-radius:4px;margin-top:5px;}
+.modal-engine-badge.claude-badge{background:rgba(108,92,231,.12);border:1px solid rgba(108,92,231,.2);color:var(--a);}
+.modal-engine-badge.grok-badge-badge{background:rgba(255,107,53,.12);border:1px solid rgba(255,107,53,.2);color:var(--grok);}
+.modal-close{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:7px;color:var(--text2);width:30px;height:30px;cursor:pointer;font-size:.8rem;flex-shrink:0;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.modal-close:hover{background:rgba(255,255,255,.08);color:var(--text);}
+.modal-body{padding:18px 20px 24px;}
+
+/* AI Notice */
+.api-notice{padding:10px 14px;background:rgba(253,203,110,.05);border:1px solid rgba(253,203,110,.15);border-radius:8px;font-size:.75rem;color:var(--d);margin-bottom:14px;display:none;}
+.api-notice.show{display:block;}
+
+/* Fields */
+.field{margin-bottom:14px;}
+.field-label{display:block;font-family:var(--mono);font-size:.58rem;color:var(--a);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.fi,.ft,.fs{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:9px 13px;font-family:var(--font);font-size:.8rem;outline:none;transition:all .2s;}
+.ft{min-height:80px;resize:vertical;}
+.fs{appearance:none;}
+.fi:focus,.ft:focus,.fs:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(0,206,201,.08);}
+.fi::placeholder,.ft::placeholder{color:var(--text3);}
+
+/* Engine selector in modal */
+.modal-engine-select{display:flex;gap:5px;margin-bottom:14px;}
+.mes-btn{flex:1;padding:8px 6px;border-radius:8px;border:1px solid var(--border);background:rgba(0,0,0,.2);cursor:pointer;text-align:center;transition:all .22s;font-family:var(--mono);font-size:.58rem;color:var(--text3);}
+.mes-btn.active-c{background:rgba(108,92,231,.15);border-color:rgba(108,92,231,.35);color:var(--a);}
+.mes-btn.active-g{background:rgba(255,107,53,.15);border-color:rgba(255,107,53,.35);color:var(--grok);}
+.mes-btn:hover:not(.active-c):not(.active-g){color:var(--text);}
+
+/* Run button */
+.btn-run{width:100%;padding:13px;background:linear-gradient(135deg,var(--a),var(--b));border:none;border-radius:9px;color:#fff;font-family:var(--font);font-weight:800;font-size:.88rem;cursor:pointer;transition:all .25s;letter-spacing:.3px;margin-top:4px;}
+.btn-run.grok-run{background:linear-gradient(135deg,var(--grok),var(--grok2),#e55a2b);}
+.btn-run:hover{opacity:.9;box-shadow:0 6px 24px rgba(108,92,231,.4);transform:translateY(-1px);}
+.btn-run.grok-run:hover{box-shadow:0 6px 24px rgba(255,107,53,.4);}
+.btn-run:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+/* Loader */
+.loader{display:none;justify-content:center;gap:6px;padding:20px;margin-top:10px;}
+.loader.show{display:flex;}
+.ld{width:7px;height:7px;border-radius:50%;animation:ldB .9s ease-in-out infinite;}
+.ld:nth-child(1){background:var(--a);animation-delay:0s;}
+.ld:nth-child(2){background:var(--b);animation-delay:.2s;}
+.ld:nth-child(3){background:var(--c);animation-delay:.4s;}
+.loader.grok-loader .ld:nth-child(1){background:var(--grok);}
+.loader.grok-loader .ld:nth-child(2){background:var(--grok2);}
+.loader.grok-loader .ld:nth-child(3){background:var(--d);}
+@keyframes ldB{0%,80%,100%{transform:scale(.4);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+/* Streaming indicator */
+.stream-indicator{display:none;align-items:center;gap:8px;padding:10px 14px;background:rgba(0,184,148,.05);border:1px solid rgba(0,184,148,.15);border-radius:7px;margin-top:10px;font-family:var(--mono);font-size:.58rem;color:var(--e);}
+.stream-indicator.show{display:flex;}
+.stream-indicator.grok-stream{background:rgba(255,107,53,.05);border-color:rgba(255,107,53,.15);color:var(--grok);}
+.stream-dot{width:6px;height:6px;border-radius:50%;background:var(--e);animation:pulse 1s infinite;}
+.stream-indicator.grok-stream .stream-dot{background:var(--grok);}
+
+/* Output */
+.output{display:none;margin-top:14px;border:1px solid var(--border2);border-radius:9px;overflow:hidden;}
+.output.show{display:block;}
+.out-bar{display:flex;align-items:center;gap:8px;padding:9px 14px;background:var(--glass2);border-bottom:1px solid var(--border);}
+.out-dot{width:6px;height:6px;border-radius:50%;background:var(--e);box-shadow:0 0 6px var(--e);animation:pulse 2s infinite;}
+.out-dot.grok-dot{background:var(--grok);box-shadow:0 0 6px var(--grok);}
+.out-label{font-family:var(--mono);font-size:.58rem;color:var(--e);letter-spacing:1.5px;text-transform:uppercase;flex:1;}
+.out-label.grok-label{color:var(--grok);}
+.btn-copy{background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:6px;color:var(--text2);font-family:var(--font);font-size:.65rem;padding:4px 10px;cursor:pointer;transition:all .2s;font-weight:600;}
+.btn-copy:hover{background:rgba(255,255,255,.08);color:var(--text);}
+.btn-share{background:rgba(108,92,231,.08);border:1px solid rgba(108,92,231,.2);border-radius:6px;color:var(--a);font-family:var(--font);font-size:.65rem;padding:4px 10px;cursor:pointer;transition:all .2s;font-weight:600;}
+.btn-share:hover{background:rgba(108,92,231,.14);}
+.out-text{padding:16px;font-size:.83rem;color:var(--text);line-height:1.8;white-space:pre-wrap;min-height:60px;}
+
+/* Regenerate */
+.btn-regen{width:100%;padding:9px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-family:var(--font);font-size:.75rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-regen:hover{background:rgba(255,255,255,.07);color:var(--text);}
+
+/* Try Other Engine btn */
+.btn-try-other{width:100%;padding:8px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:8px;color:var(--text3);font-family:var(--mono);font-size:.6rem;cursor:pointer;transition:all .2s;margin-top:6px;display:none;}
+.btn-try-other:hover{color:var(--text);border-color:var(--border2);}
+
+/* ══ SIDE OVERLAY (mobile) ══ */
+#sideOverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:199;}
+#sideOverlay.show{display:block;}
+
+/* ══ TOAST ══ */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;padding:10px 20px;font-size:.78rem;font-weight:600;color:var(--text);opacity:0;transition:all .3s;z-index:9999;white-space:nowrap;pointer-events:none;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ══ MOBILE ══ */
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);}
+  #sidebar.open{transform:translateX(0);}
+  #main{margin-left:0;}
+  #hero{padding:36px 16px 28px;}
+  #featured{padding:6px 16px 20px;}
+  #tools-area{padding:0 16px 50px;}
+  .tgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+  #topbar{padding:0 16px;gap:8px;}
+  .tb-menu{display:flex;align-items:center;justify-content:center;}
+  .tb-pill{display:none;}
+  .hero-stats{display:none;}
+  .dual-engine-banner{flex-direction:column;}
+  .deb-divider{width:auto;height:1px;}
+}
+@media(max-width:480px){
+  .tgrid{grid-template-columns:1fr 1fr;}
+  .hero-h{font-size:2.5rem;}
+}
+
+.skeleton{background:linear-gradient(90deg,var(--glass) 25%,var(--glass2) 50%,var(--glass) 75%);background-size:200% 100%;animation:shimmer 1.5s infinite;border-radius:6px;}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.history-toggle{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:7px;cursor:pointer;color:var(--text3);font-size:.75rem;font-weight:600;transition:all .2s;margin-bottom:4px;}
+.history-toggle:hover{background:var(--glass);color:var(--text);}
+.history-list{display:none;padding:0 4px;}
+.history-list.open{display:block;}
+.history-item{padding:7px 8px;border-radius:6px;cursor:pointer;font-size:.7rem;color:var(--text2);transition:all .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:2px solid transparent;}
+.history-item:hover{background:var(--glass);color:var(--text);border-left-color:var(--a);}
+.history-item.grok-hist{border-left-color:transparent;}
+.history-item.grok-hist:hover{border-left-color:var(--grok);}
+
+.stats-bar{display:flex;align-items:center;gap:16px;padding:0 32px;margin-bottom:20px;flex-wrap:wrap;}
+.stat-chip{font-family:var(--mono);font-size:.57rem;color:var(--text3);display:flex;align-items:center;gap:5px;}
+.stat-chip .sc{color:var(--b);}
+.stat-chip .sc.grok-sc{color:var(--grok);}
+
+.temp-row{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);}
+.temp-label{font-family:var(--mono);font-size:.57rem;color:var(--text3);white-space:nowrap;}
+.temp-slider{flex:1;appearance:none;height:3px;background:var(--border2);border-radius:2px;outline:none;cursor:pointer;}
+.temp-slider::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:var(--a);cursor:pointer;}
+.temp-val{font-family:var(--mono);font-size:.57rem;color:var(--a);min-width:24px;}
+
+/* COMPARISON OUTPUT */
+.compare-section{display:none;margin-top:14px;}
+.compare-section.show{display:block;}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.compare-col{border:1px solid var(--border2);border-radius:9px;overflow:hidden;}
+.compare-col.claude-col{border-color:rgba(108,92,231,.2);}
+.compare-col.grok-col{border-color:rgba(255,107,53,.2);}
+.compare-head{padding:9px 14px;display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.55rem;font-weight:600;}
+.compare-col.claude-col .compare-head{background:rgba(108,92,231,.08);color:var(--a);}
+.compare-col.grok-col .compare-head{background:rgba(255,107,53,.08);color:var(--grok);}
+.compare-text{padding:12px;font-size:.78rem;color:var(--text);line-height:1.75;white-space:pre-wrap;min-height:80px;}
+.btn-compare{width:100%;padding:9px;background:linear-gradient(135deg,rgba(108,92,231,.12),rgba(255,107,53,.12));border:1px solid var(--border);border-radius:8px;color:var(--text2);font-family:var(--mono);font-size:.62rem;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-compare:hover{border-color:var(--border2);color:var(--text);}
+
+@media(max-width:500px){.compare-grid{grid-template-columns:1fr;}}
+
+@media (pointer: coarse) {
+  #cur, #cur-ring { display:none; }
+}
+
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<div id="aurora"><div class="ab"></div><div class="ab"></div><div class="ab"></div><div class="ab"></div><div class="ab"></div></div>
+<canvas id="bgCanvas"></canvas>
+<div id="sideOverlay" onclick="closeSidebar()"></div>
+
+<div id="app">
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <div class="logo-text">NEXUS AI</div>
+    <div class="logo-v">V10000 — ULTRA BEAST MODE 🔥</div>
+    <div class="logo-sub">Dual Engine · 300+ Tools</div>
+  </div>
+
+  <!-- ENGINE SWITCHER -->
+  <div class="engine-switcher">
+    <div class="engine-label"><span class="pulse-dot"></span> AI ENGINE</div>
+    <div class="engine-tabs">
+      <div class="engine-tab active-claude" id="engineTabClaude" onclick="switchEngine('claude')">
+        <span class="engine-icon">⚡</span>
+        Claude
+        <div style="font-size:.45rem;opacity:.7;margin-top:2px;">Anthropic</div>
+      </div>
+      <div class="engine-tab" id="engineTabGrok" onclick="switchEngine('grok')">
+        <span class="engine-icon">🔥</span>
+        Grok
+        <div style="font-size:.45rem;opacity:.7;margin-top:2px;">xAI</div>
+      </div>
+      <div class="engine-tab" id="engineTabBoth" onclick="switchEngine('both')">
+        <span class="engine-icon">⚔️</span>
+        Versus
+        <div style="font-size:.45rem;opacity:.7;margin-top:2px;">Compare</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLAUDE API -->
+  <div class="sb-api" id="claudeApiSection">
+    <div class="sb-api-label"><span class="g">◆</span> CLAUDE API <a href="https://console.anthropic.com/" target="_blank" style="margin-left:auto;color:var(--text3);font-size:.5rem;text-decoration:none;" onmouseover="this.style.color='var(--b)'" onmouseout="this.style.color='var(--text3)'">Get Key →</a></div>
+    <div class="ai-badge">⚡ Claude by Anthropic</div>
+    <div class="sb-api-row">
+      <input class="sb-api-field" id="claudeApiField" type="password" placeholder="sk-ant-api03-...">
+      <button class="sb-api-btn" type="button" onclick="saveClaudeKey()">SAVE</button>
+    </div>
+    <div class="model-row">
+      <button class="model-btn active" data-model="claude-haiku-4-5-20251001" onclick="selectClaudeModel(this)">Haiku<br><span style="font-size:.44rem;opacity:.65">Fast</span></button>
+      <button class="model-btn" data-model="claude-sonnet-4-6" onclick="selectClaudeModel(this)">Sonnet<br><span style="font-size:.44rem;opacity:.65">Smart</span></button>
+      <button class="model-btn" data-model="claude-opus-4-5" onclick="selectClaudeModel(this)">Opus<br><span style="font-size:.44rem;opacity:.65">Best</span></button>
+    </div>
+    <div class="sb-api-status" id="claudeApiStatus"><span class="dot"></span> No Claude key</div>
+  </div>
+
+  <!-- GROK API -->
+  <div class="sb-api grok-mode" id="grokApiSection">
+    <div class="sb-api-label"><span class="g">◆</span> GROK API <a href="https://console.x.ai/" target="_blank" style="margin-left:auto;color:var(--text3);font-size:.5rem;text-decoration:none;" onmouseover="this.style.color='var(--grok)'" onmouseout="this.style.color='var(--text3)'">Get Key →</a></div>
+    <div class="ai-badge grok-badge">🔥 Grok by xAI</div>
+    <div class="sb-api-row">
+      <input class="sb-api-field" id="grokApiField" type="password" placeholder="xai-...">
+      <button class="sb-api-btn" type="button" onclick="saveGrokKey()">SAVE</button>
+    </div>
+    <div class="model-row">
+      <button class="model-btn active" data-model="grok-3-mini" onclick="selectGrokModel(this)" style="font-size:.44rem;">Grok-3 Mini<br><span style="font-size:.4rem;opacity:.65">Fast</span></button>
+      <button class="model-btn" data-model="grok-3" onclick="selectGrokModel(this)" style="font-size:.44rem;">Grok-3<br><span style="font-size:.4rem;opacity:.65">Best</span></button>
+      <button class="model-btn" data-model="grok-2-vision" onclick="selectGrokModel(this)" style="font-size:.44rem;">Grok-2V<br><span style="font-size:.4rem;opacity:.65">Vision</span></button>
+    </div>
+    <div class="sb-api-status" id="grokApiStatus"><span class="dot"></span> No Grok key</div>
+  </div>
+
+  <div class="sb-search">
+    <div class="sb-si">
+      <span class="sb-si-ico">⌕</span>
+      <input type="text" placeholder="Search 300+ tools..." id="sideSearch" oninput="handleSearch(this.value)">
+    </div>
+  </div>
+
+  <div class="sb-nav" id="sideNav">
+    <div class="sb-section-label">Browse</div>
+    <div class="nav-item active" data-cat="all" onclick="setNav('all',this)">
+      <span class="nav-icon">⚡</span> All Tools <span class="nav-count" id="nc-all">0</span>
+    </div>
+    <div class="nav-item" data-cat="favorites" onclick="setNav('favorites',this)">
+      <span class="nav-icon">★</span> Favorites <span class="nav-count" id="nc-fav">0</span>
+    </div>
+    <div class="nav-item" onclick="toggleHistory()">
+      <span class="nav-icon">🕑</span> History <span style="margin-left:auto;font-size:.65rem;opacity:.5" id="histArrow">▾</span>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <div class="sb-section-label">Categories</div>
+  </div>
+
+  <div class="sb-bottom">
+    <div class="sb-ver"><span class="v">V10000</span> · NEXUS AI · <span class="pw">Claude + Grok</span></div>
+    <div class="sb-dual-badge">⚡ Claude &nbsp;|&nbsp; 🔥 Grok &nbsp;|&nbsp; ⚔️ Versus Mode</div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <button class="tb-menu" onclick="toggleSidebar()">☰</button>
+    <div class="tb-title" id="tbTitle">All Tools <span class="tb-sub" id="tbSub"></span></div>
+    <div class="tb-right">
+      <div class="tb-engine" id="tbEngine">⚡ Claude</div>
+      <div class="tb-pill" id="activeCount">0 tools</div>
+      <div class="tb-api-badge" id="tbApiBadge" onclick="toggleSidebar()">
+        <div class="tb-dot"></div>
+        <div class="tb-lbl" id="tbApiLbl">No API Key</div>
+      </div>
+      <button class="tb-fav" id="favToggle" onclick="toggleFavView()">★ <span id="nc-fav2">0</span></button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-tag">V10000 · CLAUDE + GROK · ULTRA BEAST MODE 🔥</div>
+    <h1 class="hero-h">
+      <span class="l1">YOUR ULTIMATE</span>
+      <span class="l2" id="heroTyping">SUPERPOWER.</span>
+    </h1>
+    <p class="hero-p">300+ AI tools. Two engines. Zero limits. Claude's brilliance meets Grok's raw power — pick your weapon, compare both, dominate everything.</p>
+
+    <!-- DUAL ENGINE BANNER -->
+    <div class="dual-engine-banner">
+      <div class="deb-left">
+        <div class="deb-icon">⚡</div>
+        <div class="deb-text">
+          <div class="deb-title">Claude by Anthropic</div>
+          <div class="deb-sub">console.anthropic.com</div>
+          <div class="deb-tag">Haiku · Sonnet · Opus</div>
+        </div>
+      </div>
+      <div class="deb-divider"></div>
+      <div class="deb-right">
+        <div class="deb-icon">🔥</div>
+        <div class="deb-text">
+          <div class="deb-title">Grok by xAI</div>
+          <div class="deb-sub">console.x.ai</div>
+          <div class="deb-tag">Grok-3 Mini · Grok-3</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-nudge" id="heroNudge">
+      <span class="nudge-ico">🔑</span>
+      <span>Add <strong>Claude key</strong> → <a href="https://console.anthropic.com/" target="_blank" class="nudge-link">console.anthropic.com</a> &nbsp;|&nbsp; Add <strong>Grok key</strong> → <a href="https://console.x.ai/" target="_blank" class="nudge-link-grok">console.x.ai</a></span>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n" id="totalStat" style="background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">300+</div><div class="hstat-l">AI Tools</div></div>
+      <div class="hstat"><div class="hstat-n" style="background:linear-gradient(135deg,var(--b),var(--e));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2</div><div class="hstat-l">AI Engines</div></div>
+      <div class="hstat"><div class="hstat-n" style="background:linear-gradient(135deg,var(--c),var(--d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">∞</div><div class="hstat-l">No Quota</div></div>
+      <div class="hstat"><div class="hstat-n" style="background:linear-gradient(135deg,var(--grok),var(--d));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">10K</div><div class="hstat-l">Version</div></div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured">
+    <div class="feat-label">✦ Fan Favourites</div>
+    <div class="feat-strip" id="featStrip"></div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-chip">Engine: <span class="sc" id="activeEngineLabel">Claude Haiku</span></div>
+    <div class="stat-chip">Requests: <span class="sc" id="reqCount">0</span></div>
+    <div class="stat-chip">Favorites: <span class="sc" id="favStatCount">0</span></div>
+  </div>
+
+  <!-- TOOLS -->
+  <section id="tools-area">
+    <div class="empty-state" id="emptyState">
+      <div class="empty-emoji">🔍</div>
+      <div class="empty-txt">No tools found. Try a different search.</div>
+    </div>
+    <div id="toolSections"></div>
+  </section>
+</main>
+</div>
+
+<!-- MODAL -->
+<div id="overlay" onclick="handleOvClick(event)">
+  <div id="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-head">
+      <div class="modal-emoji-wrap" id="mEmoji">🤖</div>
+      <div class="modal-info">
+        <div class="modal-title" id="mTitle">Tool</div>
+        <div class="modal-desc" id="mDesc">Description</div>
+        <div class="modal-engine-badge claude-badge" id="mEngineBadge">⚡ Claude</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="api-notice" id="mNotice">🔑 Add an API key in the sidebar to use this tool.</div>
+
+      <!-- MODAL ENGINE SELECTOR -->
+      <div class="modal-engine-select" id="modalEngineSelect">
+        <div class="mes-btn active-c" id="mesC" onclick="setModalEngine('claude')">⚡ Claude</div>
+        <div class="mes-btn" id="mesG" onclick="setModalEngine('grok')">🔥 Grok</div>
+        <div class="mes-btn" id="mesB" onclick="setModalEngine('both')">⚔️ Versus</div>
+      </div>
+
+      <div id="mInputs"></div>
+      <div class="temp-row">
+        <span class="temp-label">🌡 Creativity</span>
+        <input type="range" class="temp-slider" id="tempSlider" min="0" max="100" value="85">
+        <span class="temp-val" id="tempVal">0.85</span>
+      </div>
+      <button class="btn-run" id="runBtn" onclick="runTool()" style="margin-top:14px;">
+        <span id="runIcon">⚡</span> <span id="runText">Generate</span>
+      </button>
+      <div class="loader" id="loader">
+        <div class="ld"></div><div class="ld"></div><div class="ld"></div>
+      </div>
+      <div class="stream-indicator" id="streamInd">
+        <div class="stream-dot"></div> <span id="streamLabel">Generating...</span>
+      </div>
+
+      <!-- SINGLE OUTPUT -->
+      <div class="output" id="outputBox">
+        <div class="out-bar">
+          <div class="out-dot" id="outDot"></div>
+          <div class="out-label" id="outLabel">AI Output</div>
+          <button class="btn-share" onclick="shareOut()">Share</button>
+          <button class="btn-copy" onclick="copyOut()">Copy</button>
+        </div>
+        <div class="out-text" id="outputText"></div>
+      </div>
+
+      <!-- VERSUS COMPARE OUTPUT -->
+      <div class="compare-section" id="compareSection">
+        <div class="compare-grid">
+          <div class="compare-col claude-col">
+            <div class="compare-head">⚡ CLAUDE OUTPUT</div>
+            <div class="compare-text" id="claudeCompareText">Generating...</div>
+          </div>
+          <div class="compare-col grok-col">
+            <div class="compare-head">🔥 GROK OUTPUT</div>
+            <div class="compare-text" id="grokCompareText">Generating...</div>
+          </div>
+        </div>
+        <button class="btn-copy" style="width:100%;margin-top:8px;" onclick="copyBoth()">📋 Copy Both</button>
+      </div>
+
+      <button class="btn-regen" id="regenBtn" onclick="runTool()" style="display:none;">↻ Generate Again</button>
+      <button class="btn-try-other" id="tryOtherBtn" onclick="switchAndRun()"></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let claudeApiKey = localStorage.getItem('nxs_api_claude') || '';
+let grokApiKey = localStorage.getItem('nxs_api_grok') || '';
+let selectedClaudeModel = localStorage.getItem('nxs_claude_model') || 'claude-haiku-4-5-20251001';
+let selectedGrokModel = localStorage.getItem('nxs_grok_model') || 'grok-3-mini';
+let currentEngine = localStorage.getItem('nxs_engine') || 'claude'; // 'claude','grok','both'
+let modalEngine = 'claude';
+let favorites = JSON.parse(localStorage.getItem('nxs_favs') || '[]');
+let history = JSON.parse(localStorage.getItem('nxs_history') || '[]');
+let activeCat = 'all';
+let currentTool = null;
+let showFavsOnly = false;
+let searchQ = '';
+let reqCount = parseInt(localStorage.getItem('nxs_reqs') || '0');
+
+/* ═══════════════════════════════════════
+   CATEGORIES
+═══════════════════════════════════════ */
+const CATS = {
+  fun:        { name:'Fun & Roast',     icon:'🔥', col:'#fd79a8' },
+  mystic:     { name:'Dreams & Mystic', icon:'🌙', col:'#a29bfe' },
+  writing:    { name:'Writing',         icon:'✍️',  col:'#00cec9' },
+  productivity:{ name:'Productivity',  icon:'⚡',  col:'#00b894' },
+  social:     { name:'Social & Chat',   icon:'💬',  col:'#e17055' },
+  roleplay:   { name:'Roleplay',        icon:'🎭',  col:'#fd79a8' },
+  learning:   { name:'Learning',        icon:'🧠',  col:'#6c5ce7' },
+  creative:   { name:'Creative',        icon:'🎨',  col:'#fdcb6e' },
+  health:     { name:'Health',          icon:'💪',  col:'#00b894' },
+  tech:       { name:'Tech & Code',     icon:'💻',  col:'#00cec9' },
+  travel:     { name:'Travel',          icon:'✈️',  col:'#e17055' },
+  misc:       { name:'Special',         icon:'🌀',  col:'#6c5ce7' },
+  finance:    { name:'Money & Finance', icon:'💰',  col:'#fdcb6e' },
+  career:     { name:'Career & Jobs',   icon:'🏆',  col:'#00b894' },
+  relationship:{ name:'Relationships', icon:'❤️',  col:'#fd79a8' },
+  india:      { name:'India & Desi',    icon:'🇮🇳', col:'#e17055' },
+};
+
+/* ═══════════════════════════════════════
+   TOOLS DATA — 300+
+═══════════════════════════════════════ */
+const TOOLS = [
+  // FUN
+  {id:'roast-me',cat:'fun',emoji:'🔥',name:'Roast Me',desc:'Get brutally roasted by AI',tag:'viral',feat:true,inputs:[{t:'ta',k:'desc',l:'Describe yourself',p:'I wake up at noon, eat maggi everyday...'}]},
+  {id:'roast-friend',cat:'fun',emoji:'😈',name:'Roast My Friend',desc:'Roast your friend savagely',tag:'savage',inputs:[{t:'ta',k:'desc',l:'Describe your friend',p:'My friend thinks he knows everything...'}]},
+  {id:'comeback',cat:'fun',emoji:'💬',name:'Comeback Generator',desc:'Savage comebacks for any insult',tag:'savage',feat:true,inputs:[{t:'i',k:'insult',l:'What did they say?',p:'"You are so dumb"'}]},
+  {id:'argue-ai',cat:'fun',emoji:'🥊',name:'Argue With AI',desc:'AI argues the opposite side hard',tag:'debate',feat:true,inputs:[{t:'i',k:'topic',l:'Topic',p:'Pineapple on pizza is good'},{t:'sel',k:'side',l:'Your side',o:['I am FOR it','I am AGAINST it']}]},
+  {id:'zodiac-roast',cat:'fun',emoji:'♈',name:'Zodiac Roast',desc:'Get roasted by your zodiac sign',tag:'astro',inputs:[{t:'sel',k:'sign',l:'Your sign',o:['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']}]},
+  {id:'pickup',cat:'fun',emoji:'💘',name:'Pickup Lines',desc:'Cheesy/clever pickup lines',tag:'flirty',inputs:[{t:'i',k:'interest',l:'Their interest',p:'They love coffee and books'}]},
+  {id:'unpopular',cat:'fun',emoji:'🌶️',name:'Unpopular Opinions',desc:'Spicy unpopular opinions',tag:'spicy',inputs:[{t:'i',k:'topic',l:'Topic',p:'Bollywood movies'}]},
+  {id:'conspiracy',cat:'fun',emoji:'🕵️',name:'Conspiracy Theory',desc:'Wild fake conspiracy theory',tag:'wild',inputs:[{t:'i',k:'topic',l:'Topic',p:'Why pigeons are govt drones'}]},
+  {id:'fake-excuse',cat:'fun',emoji:'😅',name:'Fake Excuse',desc:'Believable excuses for anything',tag:'lifesaver',inputs:[{t:'i',k:'situation',l:'Need excuse for',p:'Missing class tomorrow'}]},
+  {id:'villain-mono',cat:'fun',emoji:'🦹',name:'Villain Monologue',desc:'Epic villain speech for you',tag:'dramatic',inputs:[{t:'i',k:'name',l:'Your villain name',p:'Shadow Master'}]},
+  {id:'diss-track',cat:'fun',emoji:'🎤',name:'Diss Track',desc:'Rap diss track about anyone',tag:'rap',feat:true,inputs:[{t:'ta',k:'target',l:'Who to diss & why',p:'My lazy roommate...'},{t:'sel',k:'style',l:'Style',o:['Drake-style','Eminem aggressive','Desi rap','Funny & cringe','Bollywood style']}]},
+  {id:'roast-city',cat:'fun',emoji:'🏙️',name:'Roast My City',desc:'AI roasts your hometown brutally',tag:'local',inputs:[{t:'i',k:'city',l:'Your city',p:'Delhi, Mumbai, Patna...'}]},
+  {id:'red-flags',cat:'fun',emoji:'🚩',name:'Red Flag Detector',desc:'AI finds red flags in situations',tag:'warning',inputs:[{t:'ta',k:'situation',l:'Describe the situation',p:'They text back only when they need something...'}]},
+  {id:'two-truths',cat:'fun',emoji:'🕵️',name:'Two Truths & A Lie',desc:'Generate spicy two truths and a lie',tag:'party',inputs:[{t:'ta',k:'about',l:'Tell me about yourself',p:'I studied engineering, love horror movies...'}]},
+  {id:'roast-linkedin',cat:'fun',emoji:'💼',name:'Roast LinkedIn Post',desc:'Mock those cringe hustle posts',tag:'corporate',inputs:[{t:'ta',k:'post',l:'The LinkedIn post',p:'"Grateful to announce..."'}]},
+  {id:'ai-debate',cat:'fun',emoji:'⚔️',name:'AI Debate Battle',desc:'Watch AI argue both sides',tag:'debate',inputs:[{t:'i',k:'topic',l:'Debate topic',p:'Cats are better than dogs'}]},
+  {id:'bad-advice',cat:'fun',emoji:'🧙',name:'Terrible Life Advice',desc:'Hilariously bad life advice',tag:'reverse',inputs:[{t:'i',k:'problem',l:'Your problem',p:'I want to be productive'}]},
+  {id:'weird-fact',cat:'fun',emoji:'🤪',name:'Weird Facts',desc:'Bizarre mind-blowing facts',tag:'trivia',inputs:[{t:'i',k:'topic',l:'Topic',p:'Bananas, space, anything'}]},
+  {id:'excuses-parents',cat:'fun',emoji:'👨‍👩‍👧',name:'Parent Excuse Machine',desc:'Believable excuses for Indian parents',tag:'desi',inputs:[{t:'i',k:'situation',l:'What you actually did',p:'Went to a party instead of studying'}]},
+  {id:'burn-book',cat:'fun',emoji:'📕',name:'Burn Book Entry',desc:'Mean Girls style entry',tag:'mean',inputs:[{t:'ta',k:'person',l:'Describe person',p:'My classmate who one-ups everyone...'}]},
+  {id:'superhero',cat:'fun',emoji:'🦸',name:'Superhero Origin',desc:'Your personal superhero story',tag:'epic',inputs:[{t:'i',k:'name',l:'Your name & city',p:'Rahul from Mumbai'}]},
+  {id:'tinder-bio-roast',cat:'fun',emoji:'💘',name:'Roast My Dating Bio',desc:'Savage critique of your profile',tag:'dating',inputs:[{t:'ta',k:'bio',l:'Your dating app bio',p:'Adventure lover, dog parent...'}]},
+  {id:'grok-debate',cat:'fun',emoji:'⚡',name:'AI vs AI Smackdown',desc:'Claude vs Grok debate on any topic',tag:'versus',feat:true,inputs:[{t:'i',k:'topic',l:'Debate topic',p:'Who is smarter: humans or AI?'}]},
+  // MYSTIC
+  {id:'dream',cat:'mystic',emoji:'🌙',name:'Dream Predictor',desc:'AI interprets your dream',tag:'mystic',feat:true,inputs:[{t:'ta',k:'dream',l:'Describe your dream',p:'I was flying over a purple ocean...'}]},
+  {id:'fortune',cat:'mystic',emoji:'🔮',name:'Fortune Teller',desc:'Your fortune for next month',tag:'future',inputs:[{t:'i',k:'name',l:'Your name',p:'Priya'},{t:'i',k:'dob',l:'Date of birth',p:'15 March 1998'}]},
+  {id:'tarot',cat:'mystic',emoji:'🃏',name:'Tarot Reading',desc:'3-card tarot spread for you',tag:'spiritual',inputs:[{t:'i',k:'question',l:'Question for the universe',p:'Should I change my career?'}]},
+  {id:'past-life',cat:'mystic',emoji:'⏳',name:'Past Life Reader',desc:'Who were you in a past life?',tag:'fantasy',inputs:[{t:'ta',k:'traits',l:'Your personality traits',p:'I love history, feel nostalgic...'}]},
+  {id:'spirit-animal',cat:'mystic',emoji:'🐺',name:'Spirit Animal',desc:'Discover your spirit animal',tag:'spiritual',inputs:[{t:'ta',k:'traits',l:'Your personality',p:'Introverted, love nature...'}]},
+  {id:'numerology',cat:'mystic',emoji:'🔢',name:'Numerology',desc:'Numerological reading',tag:'numbers',inputs:[{t:'i',k:'name',l:'Full name',p:'Shivraj Sharma'},{t:'i',k:'dob',l:'Date of birth',p:'1 Jan 1999'}]},
+  {id:'manifestation',cat:'mystic',emoji:'🌟',name:'Manifestation Script',desc:'Custom 369 manifestation script',tag:'loa',feat:true,inputs:[{t:'i',k:'desire',l:'What do you want to manifest?',p:'Dream job at a tech company'}]},
+  {id:'aura',cat:'mystic',emoji:'🌈',name:'Aura Color Reader',desc:'Your aura color & meaning',tag:'energy',inputs:[{t:'ta',k:'mood',l:'Current mood & energy',p:'I feel restless but creative...'}]},
+  {id:'angel-number',cat:'mystic',emoji:'✨',name:'Angel Number Reader',desc:'Meaning of repeating numbers',tag:'spiritual',inputs:[{t:'i',k:'number',l:'Number you keep seeing',p:'111, 444, 1234...'},{t:'ta',k:'context',l:"What's happening in your life?",p:'Job change, relationship issue...'}]},
+  {id:'chakra-check',cat:'mystic',emoji:'🌈',name:'Chakra Checker',desc:'Which chakras need healing',tag:'energy',inputs:[{t:'ta',k:'symptoms',l:'Physical & emotional symptoms',p:"Throat tightness, can't express myself..."}]},
+  // WRITING
+  {id:'poem',cat:'writing',emoji:'📜',name:'Poem Generator',desc:'Beautiful poems on any topic',tag:'poetry',feat:true,inputs:[{t:'i',k:'topic',l:'Topic or emotion',p:'Missing someone, rain, nostalgia'},{t:'sel',k:'style',l:'Style',o:['Romantic','Haiku','Ghazal','Rap/Hip-hop','Free Verse','Shakespearean']}]},
+  {id:'shayari',cat:'writing',emoji:'🕯️',name:'Shayari',desc:'Urdu/Hindi shayari',tag:'hindi',feat:true,inputs:[{t:'i',k:'topic',l:'Topic',p:'Mohabbat, judai, khwab'},{t:'sel',k:'style',l:'Style',o:['Romantic','Sad','Motivational','Funny']}]},
+  {id:'story',cat:'writing',emoji:'📖',name:'Story Starter',desc:'Compelling story openings',tag:'fiction',inputs:[{t:'i',k:'genre',l:'Genre',p:'Mystery in ancient Varanasi'},{t:'i',k:'char',l:'Main character',p:'A tea seller who finds a map'}]},
+  {id:'lyrics',cat:'writing',emoji:'🎵',name:'Song Lyrics',desc:'Write song lyrics any style',tag:'music',inputs:[{t:'i',k:'theme',l:'Theme',p:'Long distance love in monsoon'},{t:'sel',k:'genre',l:'Genre',o:['Bollywood Romantic','Hip Hop','Pop Sad','Folk/Desi','Lo-fi Indie']}]},
+  {id:'caption',cat:'writing',emoji:'📸',name:'Caption Generator',desc:'Perfect social media captions',tag:'social',inputs:[{t:'ta',k:'post',l:'Describe your post',p:'Sunset at Varanasi Ghat with chai'},{t:'sel',k:'vibe',l:'Vibe',o:['Poetic','Funny','Motivational','Aesthetic','Desi']}]},
+  {id:'love-letter',cat:'writing',emoji:'💌',name:'Love Letter',desc:'Heartfelt love letters',tag:'romantic',inputs:[{t:'i',k:'name',l:'Their name',p:'Priya'},{t:'ta',k:'memory',l:'A special memory',p:'That rainy evening when we...'}]},
+  {id:'thread',cat:'writing',emoji:'🧵',name:'Twitter Thread',desc:'Viral tweet threads',tag:'viral',inputs:[{t:'i',k:'topic',l:'Thread topic',p:'10 things I learned building my startup'}]},
+  {id:'blog',cat:'writing',emoji:'📰',name:'Blog Outline',desc:'Detailed blog post structure',tag:'content',inputs:[{t:'i',k:'topic',l:'Blog topic',p:'Travel Varanasi on a budget'}]},
+  {id:'short-story',cat:'writing',emoji:'📚',name:'Short Story',desc:'Complete story with twist',tag:'fiction',inputs:[{t:'i',k:'prompt',l:'Story prompt',p:'Two strangers meet at midnight'}]},
+  {id:'speech',cat:'writing',emoji:'🎤',name:'Speech Writer',desc:'Powerful speeches for any occasion',tag:'speaking',feat:true,inputs:[{t:'i',k:'occasion',l:'Occasion',p:'Wedding toast, farewell, talk'},{t:'i',k:'duration',l:'Duration (min)',p:'5'},{t:'ta',k:'context',l:'Context',p:'Bidding farewell to my team...'}]},
+  {id:'cold-email',cat:'writing',emoji:'📩',name:'Cold Email Writer',desc:'Cold emails that get replies',tag:'outreach',inputs:[{t:'i',k:'target',l:'Who you\'re emailing',p:'CTO of a startup, HR at Google'},{t:'ta',k:'ask',l:'What you want',p:'Internship, collaboration, feedback'}]},
+  {id:'apology',cat:'writing',emoji:'🙏',name:'Apology Letter',desc:'Genuine heartfelt apologies',tag:'emotional',inputs:[{t:'i',k:'person',l:'Who to',p:'Best friend / partner'},{t:'ta',k:'situation',l:'What happened',p:'I forgot their important day...'}]},
+  {id:'rap-verse',cat:'writing',emoji:'🎵',name:'Rap Verse',desc:'Custom rap verse on any topic',tag:'rap',inputs:[{t:'i',k:'topic',l:'Topic or story',p:'Growing up in a small town'},{t:'sel',k:'flow',l:'Flow style',o:['Fast/aggressive','Melodic/sad','Desi hip hop','Old school','Trap']}]},
+  // PRODUCTIVITY
+  {id:'email',cat:'productivity',emoji:'📧',name:'Email Writer',desc:'Professional emails instantly',tag:'work',inputs:[{t:'ta',k:'context',l:'Email context',p:'Following up on job application'},{t:'sel',k:'tone',l:'Tone',o:['Professional','Friendly','Urgent','Apologetic','Assertive']}]},
+  {id:'decision',cat:'productivity',emoji:'⚖️',name:'Decision Helper',desc:'AI helps with tough choices',tag:'decisions',feat:true,inputs:[{t:'ta',k:'decision',l:'Your dilemma',p:'Should I quit my job to start a business?'}]},
+  {id:'brainstorm',cat:'productivity',emoji:'💡',name:'Idea Brainstorm',desc:'10 creative ideas on any topic',tag:'ideation',inputs:[{t:'i',k:'problem',l:'Problem or project',p:'App idea for college students'}]},
+  {id:'study-plan',cat:'productivity',emoji:'📅',name:'Study Plan',desc:'Personalized study schedules',tag:'study',inputs:[{t:'i',k:'subject',l:'Subject/exam',p:'JEE Mains, UPSC, Data Structures'},{t:'i',k:'time',l:'Time available',p:'3 months, 4 hours daily'}]},
+  {id:'goal',cat:'productivity',emoji:'🎯',name:'Goal Breakdown',desc:'Big goals into daily steps',tag:'planning',inputs:[{t:'i',k:'goal',l:'Your big goal',p:'Build a SaaS product in 6 months'}]},
+  {id:'negotiation',cat:'productivity',emoji:'🤝',name:'Negotiation Script',desc:'Win salary & deal negotiations',tag:'negotiation',feat:true,inputs:[{t:'i',k:'context',l:'What are you negotiating?',p:'Salary hike, freelance rate'},{t:'i',k:'current',l:'Current offer',p:'Offered 8 LPA'},{t:'ta',k:'leverage',l:'Your strengths',p:'3 competing offers, 2 years experience...'}]},
+  {id:'swot',cat:'productivity',emoji:'🔵',name:'SWOT Analysis',desc:'Full SWOT for any idea',tag:'strategy',inputs:[{t:'i',k:'business',l:'Business/idea',p:'My YouTube channel about history'}]},
+  {id:'pitch',cat:'productivity',emoji:'🚀',name:'Startup Pitch',desc:'Startup pitch outline',tag:'startup',inputs:[{t:'i',k:'idea',l:'Startup idea',p:'Hyperlocal food delivery for tier 3'}]},
+  {id:'okr',cat:'productivity',emoji:'🎯',name:'OKR Generator',desc:'Objectives & Key Results',tag:'strategy',inputs:[{t:'i',k:'goal',l:'Your big goal',p:'Grow YouTube to 10k subs'},{t:'sel',k:'period',l:'Period',o:['Monthly','Quarterly','Annual']}]},
+  {id:'habit-tracker',cat:'productivity',emoji:'✅',name:'Habit Stack Builder',desc:'Atomic habits for your goals',tag:'habits',inputs:[{t:'ta',k:'goals',l:'Your goals',p:'Lose weight, read more, improve coding'},{t:'i',k:'time',l:'Time you have daily',p:'30 minutes in morning'}]},
+  {id:'meeting-notes',cat:'productivity',emoji:'📋',name:'Meeting Notes',desc:'Transform messy notes into clear action items',tag:'work',inputs:[{t:'ta',k:'notes',l:'Paste your rough notes',p:'Discussed launch date, Priya to handle design...'}]},
+  // SOCIAL
+  {id:'reply',cat:'social',emoji:'💬',name:'Reply Crafter',desc:'Perfect reply to any message',tag:'chat',feat:true,inputs:[{t:'ta',k:'message',l:'Message received',p:'Hey we should hang out (from crush)'},{t:'sel',k:'goal',l:'Your goal',o:['Sound cool & interested','Play hard to get','Be funny','Be direct','Reject politely']}]},
+  {id:'rizz',cat:'social',emoji:'😎',name:'Rizz Generator',desc:'Ultimate smooth responses',tag:'rizz',feat:true,inputs:[{t:'ta',k:'situation',l:'What did they say?',p:'"You seem interesting" / "Why are you so quiet?"'}]},
+  {id:'convo',cat:'social',emoji:'👋',name:'Convo Starter',desc:'Never run out of things to say',tag:'social',inputs:[{t:'i',k:'context',l:'Who & situation',p:'New colleague at internship'},{t:'i',k:'interest',l:'Their interest',p:'Cricket and music'}]},
+  {id:'flirt',cat:'social',emoji:'😏',name:'Flirt Coach',desc:'What to say to your crush',tag:'love',inputs:[{t:'ta',k:'situation',l:'Situation with crush',p:'We talk on Instagram, met twice...'}]},
+  {id:'conflict',cat:'social',emoji:'🕊️',name:'Conflict Resolver',desc:'Resolve conflicts diplomatically',tag:'peace',inputs:[{t:'ta',k:'conflict',l:'The conflict',p:'Me and roommate argue about cleanliness...'}]},
+  {id:'breakup',cat:'social',emoji:'💔',name:'Breakup Message',desc:'End things kindly but clearly',tag:'relationships',inputs:[{t:'i',k:'duration',l:'Relationship duration',p:'6 months'},{t:'sel',k:'reason',l:'Reason',o:['Different paths','Lost connection','Personal growth','Long distance','No spark']}]},
+  {id:'boundary-script',cat:'social',emoji:'🛡️',name:'Set Boundaries',desc:'Say no without guilt',tag:'boundaries',inputs:[{t:'ta',k:'situation',l:'What boundary do you need to set?',p:'Boss messages at midnight...'}]},
+  {id:'networking-msg',cat:'social',emoji:'🤝',name:'Networking Message',desc:'LinkedIn DMs that get replies',tag:'networking',inputs:[{t:'i',k:'target',l:'Who you\'re messaging',p:'Founder of XYZ, Senior at Google'},{t:'ta',k:'goal',l:'What you want',p:'Mentorship, job referral'}]},
+  {id:'ghosted',cat:'social',emoji:'👻',name:'Ghosted? Reply',desc:'Reply to someone who ghosted you',tag:'drama',inputs:[{t:'i',k:'time',l:'Ghosted for how long?',p:'3 weeks'},{t:'sel',k:'goal',l:'Your goal',o:['Take them back','Make them regret','Close the chapter','Stay mysterious']}]},
+  // ROLEPLAY
+  {id:'celeb',cat:'roleplay',emoji:'⭐',name:'Chat With Celebrity',desc:'Talk to any famous figure',tag:'fiction',inputs:[{t:'i',k:'celeb',l:'Who?',p:'APJ Kalam, Einstein, Ratan Tata'},{t:'i',k:'question',l:'Your question',p:'What is the secret to success?'}]},
+  {id:'interview-sim',cat:'roleplay',emoji:'💼',name:'Interview Simulator',desc:'Practice job interviews',tag:'practice',feat:true,inputs:[{t:'i',k:'role',l:'Job role',p:'Software Engineer at Microsoft'},{t:'sel',k:'round',l:'Round',o:['HR Round','Technical','Behavioral','Final Round']}]},
+  {id:'parent-convo',cat:'roleplay',emoji:'👨‍👩‍👧',name:'Difficult Parent Convo',desc:'Roleplay tough talks with Indian parents',tag:'family',feat:true,inputs:[{t:'sel',k:'topic',l:'Topic',o:['Career change','No arranged marriage','Moving out','Failed exam']},{t:'ta',k:'context',l:'Your situation',p:'I\'ve been working as a developer but want to be a chef...'}]},
+  {id:'therapist',cat:'roleplay',emoji:'🛋️',name:'AI Therapist',desc:'Compassionate therapy session',tag:'wellness',inputs:[{t:'ta',k:'feeling',l:'What\'s bothering you?',p:'I feel overwhelmed and don\'t know why...'}]},
+  {id:'mentor',cat:'roleplay',emoji:'🎓',name:'Mentor Chat',desc:'Mentorship from an expert persona',tag:'growth',inputs:[{t:'i',k:'field',l:'Field',p:'Software, startups, design'},{t:'ta',k:'challenge',l:'Your challenge',p:'Want to transition to product management...'}]},
+  {id:'historical',cat:'roleplay',emoji:'🏛️',name:'Historical Meeting',desc:'Two historical figures talk',tag:'history',inputs:[{t:'i',k:'p1',l:'Person 1',p:'Gandhi'},{t:'i',k:'p2',l:'Person 2',p:'Elon Musk'},{t:'i',k:'topic',l:'Topic',p:'Future of India'}]},
+  {id:'socratic',cat:'roleplay',emoji:'🏛️',name:'Socratic Dialogue',desc:'Socrates challenges your beliefs',tag:'philosophy',inputs:[{t:'i',k:'belief',l:'A belief you hold strongly',p:'Success requires hard work'}]},
+  // LEARNING
+  {id:'eli5',cat:'learning',emoji:'🧠',name:'Explain Like I\'m 5',desc:'Complex things simply explained',tag:'ELI5',inputs:[{t:'i',k:'topic',l:'Topic',p:'Quantum physics, blockchain, DNA'}]},
+  {id:'history',cat:'learning',emoji:'📜',name:'History Storyteller',desc:'History through dramatic stories',tag:'history',inputs:[{t:'i',k:'event',l:'Historical event',p:'Fall of Mughal Empire, 1857 revolt'}]},
+  {id:'myth',cat:'learning',emoji:'🏺',name:'Mythology Explorer',desc:'Hindu, Greek, Norse myths',tag:'mythology',inputs:[{t:'i',k:'myth',l:'Myth or topic',p:'Why Shiva drank poison'},{t:'sel',k:'tradition',l:'Tradition',o:['Hindu','Greek','Norse','Egyptian','Japanese']}]},
+  {id:'philosophy',cat:'learning',emoji:'🤔',name:'Philosophy Bites',desc:'Philosophy made accessible',tag:'philosophy',inputs:[{t:'i',k:'concept',l:'Concept or question',p:'Does free will exist?'}]},
+  {id:'quiz',cat:'learning',emoji:'❓',name:'Quiz Generator',desc:'Fun quizzes on any topic',tag:'quiz',inputs:[{t:'i',k:'topic',l:'Quiz topic',p:'Indian history, Cricket, Science'},{t:'i',k:'count',l:'Questions',p:'10'}]},
+  {id:'mental-model',cat:'learning',emoji:'🔮',name:'Mental Model Explainer',desc:'Powerful thinking frameworks',tag:'thinking',feat:true,inputs:[{t:'i',k:'model',l:'Mental model or problem',p:'First principles, Inversion, Dunning-Kruger'}]},
+  {id:'book-summary',cat:'learning',emoji:'📖',name:'Book Summary',desc:'Key insights from any book',tag:'books',inputs:[{t:'i',k:'book',l:'Book title & author',p:'Atomic Habits by James Clear'},{t:'sel',k:'depth',l:'Depth',o:['3-point summary','Deep dive','Actionable takeaways','Chapter breakdown']}]},
+  {id:'skill-roadmap',cat:'learning',emoji:'🗺️',name:'Skill Roadmap',desc:'Step-by-step roadmap to learn anything',tag:'skills',inputs:[{t:'i',k:'skill',l:'What to learn',p:'Machine learning, video editing, guitar'},{t:'i',k:'level',l:'Current level',p:'Complete beginner'},{t:'i',k:'time',l:'Time per week',p:'5 hours'}]},
+  {id:'flashcards',cat:'learning',emoji:'🃏',name:'Flashcard Generator',desc:'Study flashcards on any topic',tag:'study',inputs:[{t:'i',k:'topic',l:'Topic',p:'Indian Constitution, Organic chemistry'},{t:'i',k:'count',l:'Number of cards',p:'15'}]},
+  {id:'analogy',cat:'learning',emoji:'🔗',name:'Analogy Generator',desc:'Understand anything via analogies',tag:'understanding',inputs:[{t:'i',k:'concept',l:'Hard concept',p:'How neural networks learn'}]},
+  // CREATIVE
+  {id:'startup-name',cat:'creative',emoji:'💡',name:'Startup Names',desc:'Catchy names with taglines',tag:'naming',inputs:[{t:'ta',k:'idea',l:'Your startup idea',p:'App connecting farmers to city buyers'},{t:'sel',k:'style',l:'Style',o:['Modern/Tech','Playful','Serious','Desi/Indian','Abstract']}]},
+  {id:'youtube-ideas',cat:'creative',emoji:'▶️',name:'YouTube Video Ideas',desc:'10 viral YouTube ideas for your niche',tag:'youtube',feat:true,inputs:[{t:'i',k:'niche',l:'Your niche',p:'Personal finance India, tech reviews'},{t:'i',k:'audience',l:'Target audience',p:'College students, working professionals'}]},
+  {id:'meme',cat:'creative',emoji:'😂',name:'Meme Caption',desc:'Funny meme captions',tag:'memes',feat:true,inputs:[{t:'ta',k:'context',l:'Meme situation',p:'When you study all night and exam gets postponed'}]},
+  {id:'ad-copy',cat:'creative',emoji:'📢',name:'Ad Copy Writer',desc:'Compelling ads for anything',tag:'marketing',inputs:[{t:'i',k:'product',l:'Product/service',p:'Online yoga app'},{t:'sel',k:'platform',l:'Platform',o:['Instagram','Google','Facebook','YouTube','Print']}]},
+  {id:'brand-story',cat:'creative',emoji:'📣',name:'Brand Story',desc:'Compelling brand origins',tag:'branding',inputs:[{t:'i',k:'brand',l:'Brand name',p:'Chai Republic'},{t:'ta',k:'context',l:'Context & values',p:'Tea brand inspired by Varanasi dhabas...'}]},
+  {id:'instagram-reel',cat:'creative',emoji:'📱',name:'Reel Script',desc:'Viral Instagram Reel scripts',tag:'reels',inputs:[{t:'i',k:'topic',l:'Topic or niche',p:'Productivity tips, fitness'},{t:'i',k:'duration',l:'Duration (seconds)',p:'30'}]},
+  {id:'game-idea',cat:'creative',emoji:'🎮',name:'Game Concept',desc:'Original game concept ideas',tag:'gaming',inputs:[{t:'sel',k:'genre',l:'Genre',o:['RPG','Puzzle','Horror','Adventure','Strategy','Mobile']},{t:'i',k:'theme',l:'Theme',p:'Ancient Indian mythology'}]},
+  {id:'movie-pitch',cat:'creative',emoji:'🎬',name:'Movie Pitch',desc:'Hollywood-style movie pitch',tag:'film',inputs:[{t:'i',k:'genre',l:'Genre',p:'Thriller, Sci-Fi, Romantic comedy'},{t:'ta',k:'idea',l:'Your concept',p:'A hacker discovers the government controls dreams...'}]},
+  {id:'logo-concept',cat:'creative',emoji:'✏️',name:'Logo Concept',desc:'Logo design concept & description',tag:'design',inputs:[{t:'i',k:'brand',l:'Brand name',p:'ZenBrew'},{t:'ta',k:'values',l:'Brand values',p:'Calm, artisanal, modern, Indian roots'}]},
+  {id:'podcast-outline',cat:'creative',emoji:'🎙️',name:'Podcast Episode Outline',desc:'Full podcast episode structure',tag:'podcast',inputs:[{t:'i',k:'topic',l:'Episode topic',p:'Why 20-somethings are burnt out'},{t:'i',k:'format',l:'Format',p:'Solo, interview, storytelling'}]},
+  // HEALTH
+  {id:'meal',cat:'health',emoji:'🥗',name:'Meal Plan',desc:'Personalized meal plans',tag:'nutrition',inputs:[{t:'sel',k:'goal',l:'Goal',o:['Weight loss','Muscle gain','Energy boost','Budget','Indian vegetarian']},{t:'i',k:'days',l:'Days',p:'7'},{t:'i',k:'restrictions',l:'Restrictions',p:'No meat, no gluten, etc.'}]},
+  {id:'workout',cat:'health',emoji:'💪',name:'Workout Plan',desc:'Custom workout routines',tag:'fitness',inputs:[{t:'sel',k:'goal',l:'Goal',o:['Lose weight','Build muscle','Stamina','Home workout','Beginner']},{t:'i',k:'days',l:'Days/week',p:'4'}]},
+  {id:'vent',cat:'health',emoji:'🫂',name:'Vent to AI',desc:'Safe space to vent freely',tag:'emotional',feat:true,inputs:[{t:'ta',k:'vent',l:'Let it all out. No judgment.',p:'I\'ve been feeling really...'}]},
+  {id:'anxiety-help',cat:'health',emoji:'😰',name:'Anxiety First Aid',desc:'Immediate help for anxiety',tag:'anxiety',feat:true,inputs:[{t:'ta',k:'feeling',l:'Describe what you\'re feeling',p:'Heart racing, can\'t breathe...'}]},
+  {id:'mindfulness',cat:'health',emoji:'🧘',name:'Mindfulness Script',desc:'Guided meditation scripts',tag:'mental health',inputs:[{t:'i',k:'duration',l:'Duration (minutes)',p:'5'},{t:'sel',k:'focus',l:'Focus',o:['Stress','Sleep','Anxiety','Focus','Morning energy']}]},
+  {id:'affirmations',cat:'health',emoji:'🌟',name:'Affirmations',desc:'Powerful daily affirmations',tag:'positivity',inputs:[{t:'ta',k:'struggle',l:'What are you struggling with?',p:'Self confidence, career anxiety...'}]},
+  {id:'burnout-diagnosis',cat:'health',emoji:'🔋',name:'Burnout Checker',desc:'Are you burnt out? Analysis',tag:'burnout',inputs:[{t:'ta',k:'symptoms',l:'What are you experiencing?',p:"Can't focus, hate meetings..."}]},
+  {id:'sleep-story',cat:'health',emoji:'😴',name:'Sleep Story',desc:'Calming bedtime stories',tag:'sleep',inputs:[{t:'sel',k:'setting',l:'Setting',o:['Rainy forest','Ocean waves','Mountain cabin','Cloud city','Desert night']}]},
+  {id:'detox-plan',cat:'health',emoji:'🌿',name:'Digital Detox Plan',desc:'Break free from phone addiction',tag:'digital',inputs:[{t:'ta',k:'habits',l:'Your current phone habits',p:'Check phone 100x/day, scroll at 2am...'},{t:'i',k:'days',l:'Duration',p:'7 days, 30 days...'}]},
+  // TECH
+  {id:'code-explain',cat:'tech',emoji:'💻',name:'Code Explainer',desc:'Explain any code simply',tag:'coding',inputs:[{t:'ta',k:'code',l:'Paste your code',p:'function debounce(fn, delay) {...}'},{t:'sel',k:'level',l:'Explain for',o:['Beginner','Intermediate','Expert','Non-technical']}]},
+  {id:'debug',cat:'tech',emoji:'🐛',name:'Bug Explainer',desc:'Understand your error',tag:'debug',inputs:[{t:'ta',k:'error',l:'Paste error or buggy code',p:'TypeError: Cannot read property...'}]},
+  {id:'prompt-engineer',cat:'tech',emoji:'🤖',name:'Prompt Engineer',desc:'Craft perfect AI prompts',tag:'AI',feat:true,inputs:[{t:'ta',k:'goal',l:'What do you want AI to do?',p:'Write marketing emails for a SaaS product'},{t:'sel',k:'model',l:'AI model',o:['Claude','Grok','ChatGPT','Gemini','Midjourney','Any']}]},
+  {id:'system-design',cat:'tech',emoji:'🏗️',name:'System Design',desc:'Architecture for any app',tag:'architecture',inputs:[{t:'i',k:'system',l:'System to design',p:'WhatsApp clone, Instagram, Uber'}]},
+  {id:'interview-qs',cat:'tech',emoji:'🎯',name:'Interview Questions',desc:'Practice interview questions',tag:'interview',inputs:[{t:'i',k:'role',l:'Job role',p:'Frontend Developer, Data Analyst'},{t:'sel',k:'level',l:'Level',o:['Fresher','2-3 years','Senior','Lead']}]},
+  {id:'readme',cat:'tech',emoji:'📋',name:'README Generator',desc:'Professional README files',tag:'docs',inputs:[{t:'i',k:'project',l:'Project name & stack',p:'TaskMaster — React + Node'},{t:'ta',k:'features',l:'Key features',p:'Auth, real-time, dark mode...'}]},
+  {id:'regex',cat:'tech',emoji:'🔣',name:'Regex Generator',desc:'Regex patterns explained',tag:'pattern',inputs:[{t:'i',k:'need',l:'What to match?',p:'Indian phone numbers, email, dates'}]},
+  {id:'sql',cat:'tech',emoji:'🗄️',name:'SQL Query Helper',desc:'Generate and explain SQL',tag:'database',inputs:[{t:'ta',k:'need',l:'What query do you need?',p:'Top 5 customers by total orders last 30 days'}]},
+  {id:'api-design',cat:'tech',emoji:'🔌',name:'API Design',desc:'RESTful API endpoint design',tag:'api',inputs:[{t:'i',k:'app',l:'App type',p:'E-commerce, social network'},{t:'ta',k:'features',l:'Key features',p:'User auth, product listing, orders'}]},
+  {id:'code-review',cat:'tech',emoji:'👀',name:'Code Review',desc:'Professional code review feedback',tag:'review',inputs:[{t:'ta',k:'code',l:'Paste your code',p:'Paste JS, Python, etc. code here'},{t:'i',k:'lang',l:'Language',p:'JavaScript, Python, Java'}]},
+  {id:'git-msg',cat:'tech',emoji:'📦',name:'Git Commit Message',desc:'Good commit messages',tag:'git',inputs:[{t:'ta',k:'changes',l:'What changes did you make?',p:'Added login with Google OAuth...'}]},
+  {id:'tech-compare',cat:'tech',emoji:'⚔️',name:'Tech Comparator',desc:'Compare technologies',tag:'comparison',inputs:[{t:'i',k:'opt1',l:'Option 1',p:'React'},{t:'i',k:'opt2',l:'Option 2',p:'Vue'},{t:'i',k:'context',l:'Your use case',p:'E-commerce, 3-person team'}]},
+  {id:'ai-code',cat:'tech',emoji:'🧠',name:'AI Code Generator',desc:'Full code for any feature',tag:'code',feat:true,inputs:[{t:'ta',k:'feature',l:'What to build?',p:'Login system with JWT in Node.js'},{t:'sel',k:'lang',l:'Language',o:['JavaScript','Python','TypeScript','Java','Go','Rust']}]},
+  // TRAVEL
+  {id:'travel',cat:'travel',emoji:'✈️',name:'Travel Planner',desc:'Complete travel itineraries',tag:'travel',inputs:[{t:'i',k:'dest',l:'Destination',p:'Varanasi, Rajasthan, Goa'},{t:'i',k:'days',l:'Duration',p:'5 days'},{t:'sel',k:'type',l:'Style',o:['Budget','Family','Couple','Solo','Luxury']}]},
+  {id:'varanasi',cat:'travel',emoji:'🕉️',name:'Varanasi Deep Guide',desc:'Insider guide to Kashi',tag:'varanasi',feat:true,inputs:[{t:'sel',k:'aspect',l:'What to explore',o:['Ghats & rituals','Street food','Hidden temples','Best time','Photography','Night experience']}]},
+  {id:'hidden-gems',cat:'travel',emoji:'🗺️',name:'Hidden Gems',desc:'Discover hidden spots',tag:'local',inputs:[{t:'i',k:'city',l:'City',p:'Varanasi, Pune, Bengaluru'},{t:'sel',k:'type',l:'Type',o:['Food spots','Nature','History','Nightlife','Budget']}]},
+  {id:'weekend-trip',cat:'travel',emoji:'🗺️',name:'Weekend Getaway',desc:'Perfect 2-day trips',tag:'weekend',feat:true,inputs:[{t:'i',k:'city',l:'Your city',p:'Mumbai, Bangalore, Delhi'},{t:'sel',k:'vibe',l:'Vibe',o:['Nature & hills','Beach','Historical','Spiritual','Adventure']}]},
+  {id:'visa-guide',cat:'travel',emoji:'🛂',name:'Visa Guide',desc:'Visa process for Indians',tag:'visa',inputs:[{t:'i',k:'country',l:'Country you want to visit',p:'Canada, Germany, Japan'},{t:'i',k:'purpose',l:'Purpose',p:'Tourism, work, study'}]},
+  {id:'budget-travel',cat:'travel',emoji:'💸',name:'Budget Travel Plan',desc:'Travel like a king on shoestring',tag:'budget',inputs:[{t:'i',k:'dest',l:'Destination',p:'Manali, Goa, Thailand'},{t:'i',k:'budget',l:'Total budget',p:'₹15,000 for 5 days'},{t:'i',k:'from',l:'Starting city',p:'Delhi'}]},
+  {id:'packing',cat:'travel',emoji:'🧳',name:'Packing List',desc:'Never forget anything',tag:'packing',inputs:[{t:'i',k:'dest',l:'Destination',p:'Himalayas trek in winter'},{t:'i',k:'days',l:'Duration',p:'10 days'}]},
+  // MISC
+  {id:'roast-resume',cat:'misc',emoji:'📄',name:'Roast My Resume',desc:'Brutal but helpful resume feedback',tag:'career',inputs:[{t:'ta',k:'resume',l:'Paste your resume',p:'Paste resume content here...'}]},
+  {id:'alter-ego',cat:'misc',emoji:'🎭',name:'Alter Ego Creator',desc:'Your fictional alter ego',tag:'identity',inputs:[{t:'ta',k:'you',l:'Describe yourself',p:'Developer, shy, loves music...'},{t:'sel',k:'universe',l:'Universe',o:['Superhero','Fantasy RPG','Anime','Spy thriller','Historical']}]},
+  {id:'2050',cat:'misc',emoji:'🔭',name:'Year 2050 Predictor',desc:'How the world looks in 2050',tag:'future',inputs:[{t:'i',k:'topic',l:'What to predict?',p:'Indian cities, jobs, relationships'}]},
+  {id:'time-capsule',cat:'misc',emoji:'📦',name:'Time Capsule Letter',desc:'Letter to your future self',tag:'reflection',inputs:[{t:'i',k:'years',l:'Open in how many years?',p:'10'},{t:'ta',k:'now',l:'Where are you in life now?',p:'In college, figuring things out...'}]},
+  {id:'emoji-story',cat:'misc',emoji:'🎪',name:'Emoji Story Decoder',desc:'AI interprets emoji stories',tag:'fun',inputs:[{t:'i',k:'emojis',l:'Your emoji story',p:'🌙💤🚗💥😱🏥❤️'}]},
+  {id:'playlist-roast',cat:'misc',emoji:'🎵',name:'Roast My Playlist',desc:'AI roasts your music taste',tag:'music',inputs:[{t:'ta',k:'songs',l:'Your favorite songs/artists',p:'Arijit Singh, Ed Sheeran, Lo-fi...'}]},
+  {id:'roast-job',cat:'misc',emoji:'💼',name:'Roast My Job',desc:'AI roasts your work life',tag:'work',inputs:[{t:'ta',k:'job',l:'Describe your job',p:'Developer who attends 5 meetings...'}]},
+  // FINANCE
+  {id:'budget-planner',cat:'finance',emoji:'💰',name:'Monthly Budget Planner',desc:'Smart budget based on income',tag:'budgeting',feat:true,inputs:[{t:'i',k:'income',l:'Monthly take-home income',p:'₹50,000'},{t:'ta',k:'expenses',l:'Your major expenses',p:'Rent 15k, food 8k, EMI 10k...'},{t:'i',k:'goal',l:'Financial goal',p:'Save 20%, invest, buy phone in 3 months'}]},
+  {id:'invest-101',cat:'finance',emoji:'📈',name:'Investment Explainer',desc:'Where to invest for your profile',tag:'investing',inputs:[{t:'i',k:'amount',l:'Amount to invest',p:'₹5,000/month'},{t:'sel',k:'risk',l:'Risk appetite',o:['Very safe (FD/RD only)','Balanced','Aggressive (stocks/crypto)']},{t:'i',k:'horizon',l:'Time horizon',p:'5 years'}]},
+  {id:'tax-tips',cat:'finance',emoji:'📊',name:'Tax Saving Tips',desc:'Legal ways to save on income tax',tag:'tax',inputs:[{t:'i',k:'income',l:'Annual income',p:'₹8 LPA'},{t:'ta',k:'investments',l:'Current investments',p:'PF, no ELSS, have home loan...'},{t:'sel',k:'regime',l:'Tax regime',o:['Old (with deductions)','New (lower slabs)','Not sure']}]},
+  {id:'side-hustle',cat:'finance',emoji:'🚀',name:'Side Hustle Ideas',desc:'Real income sources for your skills',tag:'income',feat:true,inputs:[{t:'ta',k:'skills',l:'Your skills & free time',p:'I can code, have 2 hours/day'},{t:'i',k:'target',l:'Monthly income target',p:'₹20,000 extra'}]},
+  {id:'sip-plan',cat:'finance',emoji:'📅',name:'SIP Calculator & Plan',desc:'SIP plan to reach your goal',tag:'SIP',inputs:[{t:'i',k:'goal',l:'Financial goal',p:'₹50 lakh in 10 years'},{t:'i',k:'amount',l:'Monthly SIP amount',p:'₹5,000'},{t:'sel',k:'type',l:'Fund type',o:['Large cap','Mid cap','Index fund','ELSS','Flexi cap']}]},
+  {id:'salary-advice',cat:'finance',emoji:'💵',name:'Salary Negotiation Math',desc:'Know exactly what to ask & why',tag:'salary',inputs:[{t:'i',k:'current',l:'Current CTC',p:'8 LPA'},{t:'i',k:'offer',l:'New offer',p:'10 LPA'},{t:'i',k:'role',l:'Role',p:'Product Manager, Bangalore'},{t:'ta',k:'reason',l:'Why you deserve more',p:'5+ ratings, led 3 projects...'}]},
+  {id:'emi-advisor',cat:'finance',emoji:'🏦',name:'EMI Advisor',desc:'Should you take that loan?',tag:'loans',inputs:[{t:'i',k:'purchase',l:'What you want to buy',p:'Phone, bike, laptop'},{t:'i',k:'price',l:'Price',p:'₹80,000'},{t:'i',k:'income',l:'Monthly income',p:'₹35,000'}]},
+  // CAREER
+  {id:'career-pivot',cat:'career',emoji:'🔄',name:'Career Pivot Planner',desc:'Plan your career change step by step',tag:'change',feat:true,inputs:[{t:'i',k:'from',l:'Current career',p:'Software engineer, marketing'},{t:'i',k:'to',l:'Desired career',p:'UX design, product management'},{t:'i',k:'timeline',l:'Timeline',p:'6 months, 1 year'}]},
+  {id:'linkedin-optimize',cat:'career',emoji:'🔗',name:'LinkedIn Optimizer',desc:'Transform your LinkedIn to get noticed',tag:'linkedin',inputs:[{t:'ta',k:'profile',l:'Your current headline & about',p:'Software engineer at XYZ | 3 years'},{t:'i',k:'goal',l:'Career goal',p:'Land a PM role at a product company'}]},
+  {id:'performance-review',cat:'career',emoji:'⭐',name:'Performance Review Writer',desc:'Write your self-appraisal like a pro',tag:'appraisal',inputs:[{t:'ta',k:'achievements',l:'Your achievements this year',p:'Led product launch, reduced bugs by 40%...'},{t:'i',k:'goal',l:'Rating you want',p:'Exceeds expectations, 5/5'}]},
+  {id:'interview-answer',cat:'career',emoji:'💬',name:'Interview Answer Coach',desc:'Perfect answers using STAR method',tag:'interview',inputs:[{t:'i',k:'question',l:'Interview question',p:'Tell me about a time you failed'},{t:'ta',k:'experience',l:'Your relevant experience',p:'Project delayed due to poor planning...'}]},
+  {id:'resignation',cat:'career',emoji:'🚪',name:'Resignation Letter',desc:'Professional resignation',tag:'resign',inputs:[{t:'i',k:'role',l:'Your role',p:'Senior Developer'},{t:'i',k:'company',l:'Company',p:'ABC Pvt Ltd'},{t:'i',k:'notice',l:'Notice period',p:'30 days'},{t:'sel',k:'tone',l:'Tone',o:['Grateful & warm','Neutral & professional','Brief & formal']}]},
+  {id:'resume',cat:'career',emoji:'📄',name:'Resume Bullets',desc:'Powerful resume bullet points',tag:'career',inputs:[{t:'ta',k:'duty',l:'Your job duty',p:'I managed social media for the company'}]},
+  {id:'cover',cat:'career',emoji:'📎',name:'Cover Letter',desc:'Tailored cover letters',tag:'jobs',inputs:[{t:'i',k:'role',l:'Job role',p:'Frontend Developer at Swiggy'},{t:'ta',k:'skills',l:'Your skills',p:'3 years React, built 5 apps...'}]},
+  {id:'freelance-rate',cat:'career',emoji:'💰',name:'Freelance Rate Calculator',desc:'What should you charge?',tag:'freelance',inputs:[{t:'i',k:'skill',l:'Your skill',p:'Web development, graphic design'},{t:'i',k:'experience',l:'Years of experience',p:'2 years'},{t:'i',k:'location',l:'Target clients',p:'India-based, US clients'}]},
+  // RELATIONSHIPS
+  {id:'love-language',cat:'relationship',emoji:'❤️',name:'Love Language Finder',desc:'Discover your love language',tag:'love',feat:true,inputs:[{t:'ta',k:'behavior',l:'How do you show & want affection?',p:'I feel loved when someone makes time for me...'}]},
+  {id:'relationship-advice',cat:'relationship',emoji:'💑',name:'Relationship Advice',desc:'Honest advice for relationship issues',tag:'advice',inputs:[{t:'ta',k:'issue',l:'Your relationship situation',p:'We fight over the same things repeatedly...'},{t:'sel',k:'type',l:'Relationship type',o:['Dating','Married','Long distance','Situationship','Breakup recovery']}]},
+  {id:'date-idea',cat:'relationship',emoji:'🌹',name:'Date Ideas Generator',desc:'Unique date ideas for every budget',tag:'dates',inputs:[{t:'i',k:'city',l:'Your city',p:'Mumbai, Bangalore, Delhi'},{t:'sel',k:'vibe',l:'Vibe',o:['Romantic','Fun & adventurous','Budget-friendly','Luxurious']},{t:'sel',k:'stage',l:'Stage',o:['First date','New couple','Long-term','After fight makeup']}]},
+  {id:'texting-coach',cat:'relationship',emoji:'💬',name:'Texting Coach',desc:'What to text your crush right now',tag:'texting',inputs:[{t:'ta',k:'last',l:'Last few messages exchanged',p:'"Hey" "Hey" "how\'s your day" "good u?"'},{t:'sel',k:'goal',l:'What you want',o:['Move to a date','Keep the spark alive','Confess feelings','Play it cool']}]},
+  {id:'family-conflict',cat:'relationship',emoji:'👨‍👩‍👧‍👦',name:'Family Conflict Solver',desc:'Navigate Indian family drama',tag:'family',feat:true,inputs:[{t:'ta',k:'conflict',l:'The family situation',p:'In-laws interfering in our decisions...'},{t:'sel',k:'approach',l:'Your approach style',o:['Keep peace','Assert yourself firmly','Find middle ground','Escape the drama']}]},
+  {id:'breakup-recovery',cat:'relationship',emoji:'💜',name:'Breakup Recovery Plan',desc:'Heal and move on after a breakup',tag:'healing',inputs:[{t:'i',k:'duration',l:'Relationship duration',p:'2 years'},{t:'ta',k:'situation',l:'What happened',p:'They left without explanation...'},{t:'sel',k:'stage',l:'Where you are',o:['Just happened','Few weeks in','Months later, still stuck']}]},
+  {id:'desi-relationship',cat:'relationship',emoji:'💒',name:'Arranged vs Love Marriage',desc:'Navigate Indian marriage dilemmas',tag:'marriage',inputs:[{t:'ta',k:'situation',l:'Your situation',p:'Parents want arranged, I have a partner of 3 years...'},{t:'sel',k:'want',l:'What do you need?',o:['Honest pros & cons','How to tell parents','How to say no','How to convince them']}]},
+  // INDIA
+  {id:'desi-meme',cat:'india',emoji:'😂',name:'Desi Meme Writer',desc:'Relatable Indian meme captions',tag:'memes',feat:true,inputs:[{t:'ta',k:'situation',l:'Relatable Indian situation',p:'Relative asking about marriage at every family function'},{t:'sel',k:'style',l:'Meme style',o:['Indian mom','Sharma ji ka beta','Engineering student','IT worker','UPSC aspirant']}]},
+  {id:'cricket-analysis',cat:'india',emoji:'🏏',name:'Cricket Analyst',desc:'Deep cricket analysis & predictions',tag:'cricket',feat:true,inputs:[{t:'i',k:'match',l:'Match or topic',p:'India vs Australia, Kohli vs Rohit debate'},{t:'sel',k:'type',l:'Analysis type',o:['Match preview','Player comparison','Stats deep dive','Tactical breakdown','Prediction']}]},
+  {id:'jugaad',cat:'india',emoji:'🔧',name:'Jugaad Solutions',desc:'Creative jugaad for any problem',tag:'jugaad',inputs:[{t:'ta',k:'problem',l:'Your problem',p:'Need to fix bike headlight with no tools...'}]},
+  {id:'india-general',cat:'india',emoji:'🇮🇳',name:'India GK Quiz',desc:'Indian general knowledge quiz',tag:'GK',inputs:[{t:'i',k:'topic',l:'Topic',p:'Indian history, sports, science'},{t:'i',k:'count',l:'No. of questions',p:'10'},{t:'sel',k:'level',l:'Difficulty',o:['Easy','Medium','Hard','UPSC level']}]},
+  {id:'bollywood-analysis',cat:'india',emoji:'🎬',name:'Bollywood Analysis',desc:'Deep dive into Bollywood films',tag:'bollywood',inputs:[{t:'i',k:'movie',l:'Movie name',p:'Taare Zameen Par, 3 Idiots'},{t:'sel',k:'angle',l:'Angle',o:['Hidden meaning','Social impact','Character analysis','Compare to Hollywood','Box office breakdown']}]},
+  {id:'upsc-guide',cat:'india',emoji:'📚',name:'UPSC Guide',desc:'UPSC preparation strategy',tag:'UPSC',inputs:[{t:'sel',k:'stage',l:'Your stage',o:['Just starting','Prelims prep','Mains prep','Interview ready','Failed & retrying']},{t:'ta',k:'situation',l:'Your situation',p:'Working professional, 2 hours daily...'}]},
+  {id:'startup-india',cat:'india',emoji:'🚀',name:'Startup India Advisor',desc:'Indian startup ecosystem advice',tag:'startup',inputs:[{t:'i',k:'idea',l:'Your startup idea',p:'Agritech for small farmers'},{t:'sel',k:'stage',l:'Stage',o:['Just idea','Building MVP','Got users','Seeking funding']}]},
+];
+
+/* ═══════════════════════════════════════
+   PROMPT BUILDER
+═══════════════════════════════════════ */
+function buildPrompt(tool,v){
+  const map={
+    'roast-me':`Roast this person brutally but funnily: "${v.desc}". 3 roasts escalating in savagery. End with one genuine compliment.`,
+    'roast-friend':`Savagely roast: "${v.desc}". 3 creative roasts. Self-aware and funny, not mean-spirited.`,
+    'comeback':`5 savage comebacks for: "${v.insult}". Escalate: witty → brutal → legendary. Each with a confidence tip.`,
+    'argue-ai':`Argue ${v.side} "${v.topic}". Use logic, stats, analogies. Then destroy the other side's best argument.`,
+    'zodiac-roast':`Roast ${v.sign} brutally with astrological accuracy. 3 roasts. Use real zodiac traits to make it sting.`,
+    'pickup':`10 pickup lines for someone who loves "${v.interest}". Range from cheesy to clever to actually charming.`,
+    'unpopular':`5 spicy unpopular opinions on "${v.topic}". Each with solid reasoning. Controversial but intelligent.`,
+    'conspiracy':`Wild fake conspiracy about "${v.topic}". Make it absurdly detailed and convincing. Pure entertainment.`,
+    'fake-excuse':`3 believable excuses for "${v.situation}". Include: excuse text, potential questions, perfect delivery tips.`,
+    'villain-mono':`Epic villain monologue for ${v.name}. Dramatic reveal, twisted worldview, quotable lines. Think Marvel meets Bollywood.`,
+    'diss-track':`${v.style} diss track about: "${v.target}". 16 bars + hook. Real rhymes, specific burns, legendary insults.`,
+    'roast-city':`Roast "${v.city}" brutally. Infrastructure, culture, people, food — nothing is safe. Then 2 genuine positives.`,
+    'red-flags':`Red flag analysis for: "${v.situation}". 5 red flags ranked by severity. What they mean. What to do.`,
+    'two-truths':`2 truths & 1 lie for: "${v.about}". Make the lie convincing and the truths surprising.`,
+    'roast-linkedin':`Roast this LinkedIn post: "${v.post}". Corporate jargon translation, eye-roll rating, actual improvements.`,
+    'ai-debate':`Full debate on: "${v.topic}". FOR side: 3 strongest arguments. AGAINST: 3 crushing counterpoints. Verdict.`,
+    'bad-advice':`Hilariously terrible advice for: "${v.problem}". 5 awful tips that sound weirdly convincing. Include disclaimers.`,
+    'weird-fact':`5 mind-blowing weird facts about "${v.topic}". Each should make someone say "wait WHAT?!"`,
+    'excuses-parents':`3 believable excuses to tell Indian parents about: "${v.situation}". Include backup stories and emotional angles.`,
+    'burn-book':`Mean Girls burn book entry for: "${v.person}". Catty, specific, hilarious — not actually cruel.`,
+    'superhero':`Superhero origin story for ${v.name}. Powers, nemesis, origin event, secret identity, catchphrase.`,
+    'tinder-bio-roast':`Roast this dating bio: "${v.bio}". What it signals, what's wrong, then rewrite it 10x better.`,
+    'grok-debate':`Simulated debate on "${v.topic}": Write both a Claude-style response (nuanced, careful) and a Grok-style response (direct, raw, spicy). Label each clearly.`,
+    'dream':`Deep dream interpretation: "${v.dream}". Psychological symbolism, Jungian analysis, what your subconscious is saying, action to take.`,
+    'fortune':`Fortune for ${v.name} (born ${v.dob}). Love, career, health, wealth for next month. Mystical but specific.`,
+    'tarot':`3-card tarot for: "${v.question}". Past/Present/Future or Situation/Action/Outcome. Deep symbolic meaning.`,
+    'past-life':`Past life reading for: "${v.traits}". 3 possible past lives with historical context and why these traits carried over.`,
+    'spirit-animal':`Spirit animal for: "${v.traits}". The animal, why it chose you, its medicine, how to embody its energy.`,
+    'numerology':`Numerology for ${v.name} born ${v.dob}. Life path number, expression number, soul urge, destiny. Detailed reading.`,
+    'manifestation':`369 manifestation script for: "${v.desire}". Morning/afternoon/night affirmations + visualization practice.`,
+    'aura':`Aura reading for current state: "${v.mood}". Primary color, meaning, what needs healing, crystal + practice recs.`,
+    'angel-number':`Angel number ${v.number} meaning for: "${v.context}". Full breakdown — what the universe is saying, action steps.`,
+    'chakra-check':`Chakra analysis for: "${v.symptoms}". Which chakras are blocked, why, specific healing practices and mantras.`,
+    'poem':`${v.style} poem about "${v.topic}". Evocative, authentic, memorable. Include multiple stanzas.`,
+    'shayari':`${v.style} Urdu/Hindi shayari on "${v.topic}". Classic structure, deep emotion. 3 shers minimum.`,
+    'story':`Compelling opening for a ${v.genre} story with ${v.char} as protagonist. 500 words. Hook readers immediately.`,
+    'lyrics':`${v.genre} song lyrics on theme "${v.theme}". Verse/chorus/bridge structure. Poetic yet singable.`,
+    'caption':`${v.vibe} Instagram captions for: "${v.post}". 5 options, varying length. One must be in Hindi.`,
+    'love-letter':`Heartfelt love letter to ${v.name}: "${v.memory}". Personal, vulnerable, poetic. 3 paragraphs.`,
+    'thread':`Viral Twitter/X thread on: "${v.topic}". 10 tweets. Hook tweet + value tweets + closing. Ready to copy-paste.`,
+    'blog':`Blog post outline for: "${v.topic}". H1, H2s, intro hook, key points, conclusion, SEO keywords.`,
+    'short-story':`Complete short story: "${v.prompt}". Beginning, middle, twist end. 400-500 words. Cinematic.`,
+    'speech':`${v.duration}-minute ${v.occasion} speech: "${v.context}". Hook, 3 main points, personal story, memorable close.`,
+    'cold-email':`Cold email to ${v.target} asking for: "${v.ask}". Subject line + 3-sentence opener + value prop + CTA. 2 versions.`,
+    'apology':`Genuine apology letter to ${v.person} about: "${v.situation}". Takes full responsibility, specific, heartfelt.`,
+    'rap-verse':`${v.flow} rap verse about: "${v.topic}". 16 bars, real rhyme scheme, internal rhymes. Include hook.`,
+    'email':`${v.tone} email for: "${v.context}". Subject line, body, sign-off. Professional and clear. 2 variations.`,
+    'decision':`Decision framework for: "${v.decision}". Pros/cons, opportunity cost, regret minimization, gut check, recommendation.`,
+    'brainstorm':`10 unique ideas for: "${v.problem}". Each: description, why it works, biggest challenge.`,
+    'study-plan':`Study plan for ${v.subject}: ${v.time}. Daily schedule, resources, milestones, burnout handling.`,
+    'goal':`Break down: "${v.goal}". 90-day plan, weekly milestones, daily actions, potential blockers, accountability.`,
+    'negotiation':`Negotiation script for: "${v.context}". Current: ${v.current}. Leverage: "${v.leverage}". Opening + tactics + BATNA.`,
+    'swot':`SWOT for: "${v.business}". 4 points each with explanation and action items.`,
+    'pitch':`Startup pitch for: "${v.idea}". Problem, solution, market, business model, traction, ask.`,
+    'okr':`${v.period} OKRs for: "${v.goal}". 1 Objective, 3-4 Key Results. Include initiatives and anti-goals.`,
+    'habit-tracker':`Habit stack for "${v.goals}" with ${v.time} daily. Implementation intentions, trigger habits, reward system.`,
+    'meeting-notes':`Transform these rough notes into clean meeting minutes: "${v.notes}". Action items, decisions made, follow-ups.`,
+    'reply':`${v.goal} reply to: "${v.message}". Give 3 options with slightly different tones.`,
+    'rizz':`Supreme rizz responses for: "${v.situation}". 5 responses: smooth, funny, confident, mysterious, direct.`,
+    'convo':`7 natural conversation starters for: "${v.context}" who likes ${v.interest}. Mix questions and observations.`,
+    'flirt':`Practical flirt coaching for: "${v.situation}". What to say, texts to send, when to be direct.`,
+    'conflict':`Analyze: "${v.conflict}". Root cause, each perspective, 3 steps to resolve, what to say first.`,
+    'breakup':`Kind but clear breakup text after ${v.duration}, reason: ${v.reason}. Respectful, no mixed signals.`,
+    'boundary-script':`Boundary-setting script for: "${v.situation}". Exact words, handling pushback, 3 scenarios.`,
+    'networking-msg':`LinkedIn message to ${v.target} for: "${v.goal}". 3 sentences max. Include follow-up timing.`,
+    'ghosted':`After ${v.time} ghosting, craft a reply to ${v.goal}. Calculated, not desperate. 2 options.`,
+    'celeb':`Roleplay as ${v.celeb}. Answer: "${v.question}". Use their personality, style, wisdom.`,
+    'interview-sim':`Simulate ${v.round} for ${v.role}. 5 challenging questions with model answers each.`,
+    'parent-convo':`Script for "${v.topic}" with Indian parents. Context: "${v.context}". Opening + handling reactions + common ground.`,
+    'therapist':`As compassionate AI therapist, respond to: "${v.feeling}". Validate, gentle questions, 2-3 coping strategies.`,
+    'mentor':`As ${v.field} mentor, address: "${v.challenge}". Honest advice, next steps, resources.`,
+    'historical':`Dialogue: ${v.p1} meets ${v.p2} discussing "${v.topic}". Use their real personalities.`,
+    'socratic':`Socrates questions my belief: "${v.belief}". Probe assumptions, expose contradictions, guide to deeper truth.`,
+    'eli5':`Explain "${v.topic}" like I'm 5. Simple analogy, relatable example. Then for curious 12-year-old.`,
+    'history':`Tell "${v.event}" as dramatic narrative. Real people, motivations, turning points, why it matters today.`,
+    'myth':`${v.tradition} mythology: "${v.myth}". Story, symbolic meaning, lessons, modern relevance.`,
+    'philosophy':`Break down "${v.concept}". Core idea, famous thinkers, real-life use, counter-argument, thought experiment.`,
+    'quiz':`${v.count||10} quiz questions about "${v.topic}". Multiple choice (A-D) with correct answer.`,
+    'mental-model':`Deep dive into: "${v.model}". What it is, how it works, examples, when to use, when it fails, exercises.`,
+    'book-summary':`${v.depth} of "${v.book}". Core argument, key frameworks, examples, criticisms, how to apply today.`,
+    'skill-roadmap':`Learn "${v.skill}" from ${v.level}. ${v.time}/week. Month-by-month plan with resources and milestones.`,
+    'flashcards':`${v.count} flashcards on "${v.topic}". Q: [question] A: [concise answer]. Mix recall and application.`,
+    'analogy':`5 brilliant analogies for: "${v.concept}". Each from different domain: cooking, sport, nature, tech, daily life.`,
+    'startup-name':`10 ${v.style} startup names for: "${v.idea}". Each: name, why it works, tagline, domain idea.`,
+    'youtube-ideas':`10 viral YouTube ideas for ${v.niche} targeting ${v.audience}. Title, hook, content outline each.`,
+    'meme':`5 meme captions for: "${v.context}". Relatable, absurd, self-deprecating, dramatic, specific format.`,
+    'ad-copy':`Compelling ${v.platform} ad for: "${v.product}". Headline, body, CTA. 2 versions.`,
+    'brand-story':`Brand origin story for ${v.brand}: "${v.context}". Emotional, authentic, memorable. 200 words.`,
+    'instagram-reel':`${v.duration}-second Instagram Reel script for ${v.topic}. Hook (first 3s), content beats, CTA.`,
+    'game-idea':`Original ${v.genre} game in "${v.theme}". Title, premise, mechanics, unique feature, why fun.`,
+    'movie-pitch':`${v.genre} movie pitch: "${v.idea}". Logline, characters, 3-act structure, comparable films.`,
+    'logo-concept':`Logo concept for ${v.brand}: "${v.values}". Shape language, colors (hex), typography, symbol idea.`,
+    'podcast-outline':`${v.format} podcast on: "${v.topic}". Intro hook, segment breakdown, key questions, outro.`,
+    'meal':`${v.days}-day ${v.goal} meal plan. Restrictions: ${v.restrictions||'none'}. Breakfast, lunch, dinner, snacks + shopping list.`,
+    'workout':`${v.days}-day/week plan for ${v.goal}. Warm-up, exercises with sets/reps, rest, progression tips.`,
+    'vent':`Someone is venting: "${v.vent}". Complete compassion. Validate everything, gentle follow-up, grounding exercise.`,
+    'anxiety-help':`Immediate anxiety support for: "${v.feeling}". Validate first. 4-7-8 breathing, grounding exercise, cognitive reframe.`,
+    'mindfulness':`${v.duration}-min guided ${v.focus} mindfulness script. Grounding, breathing, visualization, gentle return.`,
+    'affirmations':`10 powerful affirmations for someone struggling with: "${v.struggle}". Specific, believable, resonant.`,
+    'burnout-diagnosis':`Burnout assessment for: "${v.symptoms}". Stage, root causes, 5 immediate actions, 5 long-term changes.`,
+    'sleep-story':`Calming 5-min bedtime story in "${v.setting}". Peaceful imagery, soothing sounds. No tension.`,
+    'detox-plan':`Digital detox plan for: "${v.habits}". ${v.days} plan. Daily rules, replacement activities, tracking method.`,
+    'code-explain':`Explain to a ${v.level}: "${v.code}". What it does, how it works, key concepts, improvements.`,
+    'debug':`Analyze: "${v.error}". What error means, likely causes, fix step by step, how to prevent.`,
+    'prompt-engineer':`Craft perfect prompt for ${v.model} to: "${v.goal}". System prompt + user prompt + output format + few-shot examples.`,
+    'system-design':`Architecture for "${v.system}". Components, data flow, database choices, scaling, challenges.`,
+    'interview-qs':`10 ${v.level} interview questions for ${v.role}. Question + what interviewer wants + model answer.`,
+    'readme':`README for "${v.project}" with features: "${v.features}". Badges, description, setup, usage, contributing.`,
+    'regex':`Regex for: "${v.need}". Pattern, explanation, test cases, common variations.`,
+    'sql':`SQL for: "${v.need}". Query + explanation + optimization tips + edge cases.`,
+    'api-design':`REST API for ${v.app}: "${v.features}". Endpoints, methods, request/response format, auth strategy.`,
+    'code-review':`Review this ${v.lang} code: "${v.code}". Bugs, code smells, performance, security, refactored version.`,
+    'git-msg':`Git commit messages for: "${v.changes}". Conventional commits format. 3 options varying in detail.`,
+    'tech-compare':`Compare ${v.opt1} vs ${v.opt2} for: "${v.context}". Features, pros/cons, performance, learning curve, verdict.`,
+    'ai-code':`Write complete, production-ready ${v.lang} code for: "${v.feature}". Clean, commented, with error handling.`,
+    'travel':`${v.days} ${v.type} itinerary for "${v.dest}". Day-by-day plan with costs, transport, hidden tips.`,
+    'varanasi':`Deep guide: Varanasi "${v.aspect}". Insider knowledge, best times, secret spots, what tourists miss.`,
+    'hidden-gems':`${v.type} hidden gems in ${v.city}. 5 spots locals love but tourists don't know. Include how to get there.`,
+    'weekend-trip':`${v.vibe} weekend from ${v.city}. Day 1 & Day 2 detailed plan, costs, transport, best time.`,
+    'visa-guide':`Visa guide to ${v.country} for Indians. Purpose: ${v.purpose}. Process, documents, timeline, success tips.`,
+    'budget-travel':`Budget travel: ${v.dest} from ${v.from} with ${v.budget}. Day-by-day with actual costs.`,
+    'packing':`Packing list for ${v.days} in "${v.dest}". Clothes, toiletries, documents, electronics, fun items.`,
+    'roast-resume':`Roast savagely but helpfully: "${v.resume}". Every weakness with humor, then 3 genuine improvements.`,
+    'emoji-story':`Interpret: "${v.emojis}". 3 wildly different interpretations. Creative and funny.`,
+    'alter-ego':`Alter ego in ${v.universe} for: "${v.you}". Name, appearance, powers, backstory, weakness, signature move.`,
+    '2050':`Predict "${v.topic}" in 2050. Best case, worst case, most likely — with reasoning.`,
+    'time-capsule':`Time capsule letter opening in ${v.years} years. Now: "${v.now}". Predictions, advice, hopes.`,
+    'playlist-roast':`Roast this music taste: "${v.songs}". Savage but accurate. Then 3 genuine recs.`,
+    'roast-job':`Roast this job: "${v.job}". Brutally accurate about corporate absurdity, then 2 genuine career suggestions.`,
+    'budget-planner':`Monthly budget for income: ${v.income}. Expenses: "${v.expenses}". Goal: "${v.goal}". Zero-based budget.`,
+    'invest-101':`Investment plan for ${v.amount}/month. Risk: ${v.risk}. Horizon: ${v.horizon}. Specific instruments, allocation %.`,
+    'tax-tips':`Tax saving for ${v.income} annual. Investments: "${v.investments}". Regime: ${v.regime}. Legal deductions, action plan.`,
+    'side-hustle':`Side hustle for: "${v.skills}". Target: ${v.target}/month. Top 5 with startup cost and how to start today.`,
+    'sip-plan':`SIP for "${v.goal}". Amount: ${v.amount}/month. Type: ${v.type}. Corpus projection, timeline, risk.`,
+    'salary-advice':`Salary negotiation: Current ${v.current}, Offer ${v.offer}, Role: ${v.role}. Reason: "${v.reason}". Counter-offer script.`,
+    'emi-advisor':`EMI analysis: ${v.purchase} at ${v.price} on ${v.income} income. Affordability, total cost, alternatives.`,
+    'career-pivot':`Career pivot from ${v.from} to ${v.to} in ${v.timeline}. Skills gap, bridge roles, first 30 days.`,
+    'linkedin-optimize':`Rewrite LinkedIn for "${v.goal}". Current: "${v.profile}". New headline, about, keywords.`,
+    'performance-review':`Self-appraisal for: "${v.achievements}". Target: ${v.goal}. Metrics, leadership, growth, future goals.`,
+    'interview-answer':`STAR answer for: "${v.question}". Experience: "${v.experience}". Situation, Task, Action, Result.`,
+    'resignation':`${v.tone} resignation for ${v.role} at ${v.company}. ${v.notice} notice. Professional, no burning bridges.`,
+    'resume':`Powerful resume bullets for: "${v.duty}". STAR format, quantified impact, action verbs. 5 bullets.`,
+    'cover':`Cover letter for ${v.role}. Skills: "${v.skills}". Tailored, confident, not generic. 3 paragraphs.`,
+    'freelance-rate':`Freelance rate for ${v.skill}, ${v.experience} exp, ${v.location} clients. Market rate, how to quote.`,
+    'love-language':`Love language for: "${v.behavior}". Primary & secondary, what it means, how to communicate needs.`,
+    'relationship-advice':`${v.type} advice for: "${v.issue}". Both perspectives, root pattern, communication script, action plan.`,
+    'date-idea':`${v.vibe} dates in ${v.city} for ${v.stage}. 5 ideas with cost estimate and why it works.`,
+    'texting-coach':`Texting for: "${v.last}". Goal: ${v.goal}. Exact messages, timing, how to move conversation.`,
+    'family-conflict':`Indian family conflict: "${v.conflict}". Approach: ${v.approach}. Scripts for different conversations.`,
+    'breakup-recovery':`Breakup recovery for ${v.duration} relationship: "${v.situation}". Stage: ${v.stage}. Week 1-4 plan.`,
+    'desi-relationship':`Indian marriage dilemma: "${v.situation}". Want: ${v.want}. Realistic plan with Indian family dynamics.`,
+    'desi-meme':`${v.style} meme captions for: "${v.situation}". 5 captions. Pure Indian relatability.`,
+    'jugaad':`5 jugaad solutions for: "${v.problem}". Each must be doable with everyday items.`,
+    'india-general':`${v.count} ${v.level} Indian GK questions on ${v.topic}. MCQ with 4 options and answers.`,
+    'cricket-analysis':`Cricket ${v.type} on: "${v.match}". Deep stats, tactical breakdown, bold predictions.`,
+    'bollywood-analysis':`Bollywood ${v.angle} for: "${v.movie}". Subtext, symbolism, cultural impact.`,
+    'upsc-guide':`UPSC guidance for ${v.stage}: "${v.situation}". Strategy, resources, schedule, mistakes to avoid.`,
+    'startup-india':`Indian startup advice for "${v.idea}" at ${v.stage}. Market, funding landscape, go-to-market.`,
+    'meeting-notes':`Transform notes: "${v.notes}". Clean format: decisions, action items, owners, deadlines.`,
+  };
+  return map[tool.id] || `Help with: "${tool.name}". Input: ${JSON.stringify(v)}. Be detailed and creative.`;
+}
+
+/* ═══════════════════════════════════════
+   ENGINE SWITCHER
+═══════════════════════════════════════ */
+function switchEngine(engine){
+  currentEngine = engine;
+  localStorage.setItem('nxs_engine', engine);
+  document.getElementById('engineTabClaude').className = 'engine-tab' + (engine==='claude' ? ' active-claude' : '');
+  document.getElementById('engineTabGrok').className = 'engine-tab' + (engine==='grok' ? ' active-grok' : '');
+  document.getElementById('engineTabBoth').className = 'engine-tab' + (engine==='both' ? ' active-grok' : '');
+  
+  const tbEngine = document.getElementById('tbEngine');
+  if(engine==='claude'){tbEngine.className='tb-engine claude';tbEngine.textContent='⚡ Claude';}
+  else if(engine==='grok'){tbEngine.className='tb-engine grok';tbEngine.textContent='🔥 Grok';}
+  else{tbEngine.className='tb-engine grok';tbEngine.textContent='⚔️ Versus';}
+  
+  document.body.classList.toggle('grok-mode', engine==='grok');
+  updateEngineLabel();
+}
+
+function setModalEngine(eng){
+  modalEngine = eng;
+  document.getElementById('mesC').className = 'mes-btn' + (eng==='claude' ? ' active-c' : '');
+  document.getElementById('mesG').className = 'mes-btn' + (eng==='grok' ? ' active-g' : '');
+  document.getElementById('mesB').className = 'mes-btn' + (eng==='both' ? ' active-g' : '');
+  
+  const badge = document.getElementById('mEngineBadge');
+  const btn = document.getElementById('runBtn');
+  const loader = document.getElementById('loader');
+  if(eng==='claude'){badge.className='modal-engine-badge claude-badge';badge.textContent='⚡ Claude';btn.className='btn-run';loader.className='loader';}
+  else if(eng==='grok'){badge.className='modal-engine-badge grok-badge-badge';badge.textContent='🔥 Grok';btn.className='btn-run grok-run';loader.className='loader grok-loader';}
+  else{badge.className='modal-engine-badge grok-badge-badge';badge.textContent='⚔️ Versus Mode';btn.className='btn-run';loader.className='loader';}
+}
+
+function updateEngineLabel(){
+  const labelMap = {
+    'claude-haiku-4-5-20251001':'Claude Haiku',
+    'claude-sonnet-4-6':'Claude Sonnet',
+    'claude-opus-4-5':'Claude Opus',
+    'grok-3-mini':'Grok-3 Mini',
+    'grok-3':'Grok-3',
+    'grok-2-vision':'Grok-2 Vision'
+  };
+  if(currentEngine==='claude') document.getElementById('activeEngineLabel').textContent = labelMap[selectedClaudeModel]||selectedClaudeModel;
+  else if(currentEngine==='grok') document.getElementById('activeEngineLabel').textContent = labelMap[selectedGrokModel]||selectedGrokModel;
+  else document.getElementById('activeEngineLabel').textContent = 'Claude + Grok';
+}
+
+/* ═══════════════════════════════════════
+   API KEYS
+═══════════════════════════════════════ */
+function saveClaudeKey(){
+  const val=document.getElementById('claudeApiField').value.trim();
+  if(!val||val.startsWith('•')){showToast('⚠️ Enter valid Claude key (sk-ant-...)');return;}
+  claudeApiKey=val;
+  localStorage.setItem('nxs_api_claude',val);
+  document.getElementById('claudeApiField').value='•'.repeat(16);
+  document.getElementById('claudeApiStatus').className='sb-api-status ok';
+  document.getElementById('claudeApiStatus').innerHTML='<span class="dot"></span> Claude Connected ✓';
+  updateTopbarBadge();
+  document.getElementById('heroNudge').classList.remove('show');
+  showToast('✅ Claude API key saved!');
+}
+
+function saveGrokKey(){
+  const val=document.getElementById('grokApiField').value.trim();
+  if(!val||val.startsWith('•')){showToast('⚠️ Enter valid Grok key (xai-...)');return;}
+  grokApiKey=val;
+  localStorage.setItem('nxs_api_grok',val);
+  document.getElementById('grokApiField').value='•'.repeat(16);
+  document.getElementById('grokApiStatus').className='sb-api-status ok';
+  document.getElementById('grokApiStatus').innerHTML='<span class="dot"></span> Grok Connected ✓';
+  updateTopbarBadge();
+  document.getElementById('heroNudge').classList.remove('show');
+  showToast('✅ Grok API key saved!');
+}
+
+function updateTopbarBadge(){
+  const badge = document.getElementById('tbApiBadge');
+  const lbl = document.getElementById('tbApiLbl');
+  if(claudeApiKey && grokApiKey){badge.className='tb-api-badge ok-claude';lbl.textContent='Claude+Grok ✓';}
+  else if(claudeApiKey){badge.className='tb-api-badge ok-claude';lbl.textContent='Claude ✓';}
+  else if(grokApiKey){badge.className='tb-api-badge ok-grok';lbl.textContent='Grok ✓';}
+  else{badge.className='tb-api-badge';lbl.textContent='No API Key';}
+}
+
+/* ═══════════════════════════════════════
+   MODEL SELECTION
+═══════════════════════════════════════ */
+function selectClaudeModel(btn){
+  document.querySelectorAll('#claudeApiSection .model-btn').forEach(b=>{b.className='model-btn';});
+  btn.className='model-btn active';
+  selectedClaudeModel=btn.dataset.model;
+  localStorage.setItem('nxs_claude_model',selectedClaudeModel);
+  updateEngineLabel();
+}
+function selectGrokModel(btn){
+  document.querySelectorAll('#grokApiSection .model-btn').forEach(b=>{b.className='model-btn';});
+  btn.className='model-btn active-grok-model';
+  selectedGrokModel=btn.dataset.model;
+  localStorage.setItem('nxs_grok_model',selectedGrokModel);
+  updateEngineLabel();
+}
+
+/* ═══════════════════════════════════════
+   MODAL
+═══════════════════════════════════════ */
+function openModal(tool){
+  currentTool=tool;
+  document.getElementById('mEmoji').textContent=tool.emoji;
+  document.getElementById('mTitle').textContent=tool.name;
+  document.getElementById('mDesc').textContent=tool.desc;
+  const hasKey = claudeApiKey||grokApiKey;
+  document.getElementById('mNotice').classList.toggle('show',!hasKey);
+  const inputsDiv=document.getElementById('mInputs');
+  inputsDiv.innerHTML='';
+  tool.inputs.forEach(inp=>{
+    const g=document.createElement('div');g.className='field';
+    g.innerHTML=`<label class="field-label">${inp.l}</label>`;
+    if(inp.t==='ta') g.innerHTML+=`<textarea class="ft" id="fi-${inp.k}" placeholder="${inp.p||''}"></textarea>`;
+    else if(inp.t==='sel') g.innerHTML+=`<select class="fs" id="fi-${inp.k}">${inp.o.map(o=>`<option>${o}</option>`).join('')}</select>`;
+    else g.innerHTML+=`<input class="fi" id="fi-${inp.k}" placeholder="${inp.p||''}">`;
+    inputsDiv.appendChild(g);
+  });
+  // Set modal engine to current engine
+  modalEngine = currentEngine;
+  setModalEngine(currentEngine);
+  document.getElementById('outputBox').classList.remove('show');
+  document.getElementById('compareSection').classList.remove('show');
+  document.getElementById('loader').classList.remove('show');
+  document.getElementById('streamInd').classList.remove('show');
+  document.getElementById('runBtn').disabled=false;
+  document.getElementById('runText').textContent='Generate';
+  document.getElementById('runIcon').textContent=currentEngine==='grok'?'🔥':'⚡';
+  document.getElementById('regenBtn').style.display='none';
+  document.getElementById('tryOtherBtn').style.display='none';
+  document.getElementById('modal').className=currentEngine==='grok'?'grok-modal':'';
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('overlay').classList.remove('open');document.body.style.overflow='';currentTool=null;}
+function handleOvClick(e){if(e.target===document.getElementById('overlay'))closeModal();}
+
+/* ═══════════════════════════════════════
+   CLAUDE API CALL
+═══════════════════════════════════════ */
+async function callClaude(prompt, temperature){
+  const res = await fetch('https://api.anthropic.com/v1/messages',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'x-api-key':claudeApiKey,
+      'anthropic-version':'2023-06-01',
+      'anthropic-dangerous-direct-browser-access':'true'
+    },
+    body:JSON.stringify({
+      model:selectedClaudeModel,
+      max_tokens:1800,
+      temperature:temperature,
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const data = await res.json();
+  if(data.error) throw new Error('Claude: '+data.error.message);
+  return data.content?.[0]?.text||'No response.';
+}
+
+/* ═══════════════════════════════════════
+   GROK API CALL
+═══════════════════════════════════════ */
+async function callGrok(prompt, temperature){
+  const res = await fetch('https://api.x.ai/v1/chat/completions',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'Authorization':'Bearer '+grokApiKey
+    },
+    body:JSON.stringify({
+      model:selectedGrokModel,
+      max_tokens:1800,
+      temperature:temperature,
+      messages:[
+        {role:'system',content:'You are Grok, a witty and direct AI by xAI. Be helpful, sharp, and occasionally add your signature dry humor.'},
+        {role:'user',content:prompt}
+      ]
+    })
+  });
+  const data = await res.json();
+  if(data.error) throw new Error('Grok: '+(data.error.message||JSON.stringify(data.error)));
+  return data.choices?.[0]?.message?.content||'No response.';
+}
+
+/* ═══════════════════════════════════════
+   RUN TOOL
+═══════════════════════════════════════ */
+async function runTool(){
+  if(!claudeApiKey && !grokApiKey){showToast('⚠️ Add an API key in sidebar!');return;}
+  if(!currentTool) return;
+  
+  const v={};
+  currentTool.inputs.forEach(inp=>{const el=document.getElementById('fi-'+inp.k);v[inp.k]=el?el.value.trim():'';});
+  const prompt=buildPrompt(currentTool,v);
+  const temperature=parseFloat(document.getElementById('tempSlider').value)/100;
+  const btn=document.getElementById('runBtn');
+  btn.disabled=true;
+  document.getElementById('runText').textContent='Generating...';
+  document.getElementById('runIcon').textContent='⟳';
+  document.getElementById('loader').classList.add('show');
+  document.getElementById('streamInd').classList.add('show');
+  document.getElementById('outputBox').classList.remove('show');
+  document.getElementById('compareSection').classList.remove('show');
+  document.getElementById('regenBtn').style.display='none';
+  document.getElementById('tryOtherBtn').style.display='none';
+
+  try{
+    if(modalEngine === 'both'){
+      // VERSUS MODE — call both
+      const sInd = document.getElementById('streamInd');
+      sInd.classList.add('grok-stream');
+      document.getElementById('streamLabel').textContent='Claude + Grok generating...';
+      document.getElementById('loader').classList.add('grok-loader');
+      
+      const claudeText = document.getElementById('claudeCompareText');
+      const grokText = document.getElementById('grokCompareText');
+      claudeText.textContent = '⟳ Claude thinking...';
+      grokText.textContent = '⟳ Grok thinking...';
+      document.getElementById('compareSection').classList.add('show');
+      
+      const results = await Promise.allSettled([
+        claudeApiKey ? callClaude(prompt, temperature) : Promise.reject(new Error('No Claude key')),
+        grokApiKey ? callGrok(prompt, temperature) : Promise.reject(new Error('No Grok key'))
+      ]);
+      
+      claudeText.textContent = results[0].status==='fulfilled' ? results[0].value : '❌ '+results[0].reason.message;
+      grokText.textContent = results[1].status==='fulfilled' ? results[1].value : '❌ '+results[1].reason.message;
+      
+    } else if(modalEngine === 'grok'){
+      if(!grokApiKey){showToast('⚠️ Add Grok API key first!');throw new Error('No Grok key');}
+      document.getElementById('streamInd').classList.add('grok-stream');
+      document.getElementById('streamLabel').textContent='Grok is generating...';
+      document.getElementById('loader').className='loader grok-loader show';
+      const text = await callGrok(prompt, temperature);
+      document.getElementById('outDot').className='out-dot grok-dot';
+      document.getElementById('outLabel').className='out-label grok-label';
+      document.getElementById('outLabel').textContent='GROK OUTPUT';
+      document.getElementById('outputText').textContent=text;
+      document.getElementById('outputBox').classList.add('show');
+      document.getElementById('tryOtherBtn').textContent='⚡ Try with Claude instead';
+      document.getElementById('tryOtherBtn').style.display='block';
+    } else {
+      if(!claudeApiKey){showToast('⚠️ Add Claude API key first!');throw new Error('No Claude key');}
+      document.getElementById('streamInd').classList.remove('grok-stream');
+      document.getElementById('streamLabel').textContent='Claude is generating...';
+      document.getElementById('loader').className='loader show';
+      const text = await callClaude(prompt, temperature);
+      document.getElementById('outDot').className='out-dot';
+      document.getElementById('outLabel').className='out-label';
+      document.getElementById('outLabel').textContent='CLAUDE OUTPUT';
+      document.getElementById('outputText').textContent=text;
+      document.getElementById('outputBox').classList.add('show');
+      if(grokApiKey){
+        document.getElementById('tryOtherBtn').textContent='🔥 Try with Grok instead';
+        document.getElementById('tryOtherBtn').style.display='block';
+      }
+    }
+    reqCount++;
+    localStorage.setItem('nxs_reqs',reqCount);
+    document.getElementById('reqCount').textContent=reqCount;
+    const outText = document.getElementById('outputText').textContent;
+    addToHistory(currentTool.name,currentTool.emoji,outText.slice(0,80)+'...',modalEngine);
+  } catch(err){
+    document.getElementById('outputText').textContent=`Error: ${err.message}\n\nCheck your API key and try again.`;
+    document.getElementById('outputBox').classList.add('show');
+  } finally {
+    document.getElementById('loader').classList.remove('show');
+    document.getElementById('loader').className='loader';
+    document.getElementById('streamInd').classList.remove('show');
+    document.getElementById('streamInd').classList.remove('grok-stream');
+    btn.disabled=false;
+    document.getElementById('runText').textContent='Generate Again';
+    document.getElementById('runIcon').textContent=modalEngine==='grok'?'🔥':'⚡';
+    document.getElementById('regenBtn').style.display='block';
+  }
+}
+
+function switchAndRun(){
+  const isGrok = document.getElementById('tryOtherBtn').textContent.includes('Grok');
+  setModalEngine(isGrok?'grok':'claude');
+  runTool();
+}
+
+function copyOut(){navigator.clipboard.writeText(document.getElementById('outputText').textContent);showToast('✅ Copied!');}
+function copyBoth(){
+  const c=document.getElementById('claudeCompareText').textContent;
+  const g=document.getElementById('grokCompareText').textContent;
+  navigator.clipboard.writeText('⚡ CLAUDE:\n'+c+'\n\n🔥 GROK:\n'+g);
+  showToast('✅ Both outputs copied!');
+}
+function shareOut(){
+  const text=document.getElementById('outputText').textContent;
+  if(navigator.share){navigator.share({title:'NEXUS AI V10000',text:text.slice(0,300)+'...'});}
+  else{navigator.clipboard.writeText(text);showToast('✅ Copied to share!');}
+}
+
+/* ═══════════════════════════════════════
+   CANVAS PARTICLES
+═══════════════════════════════════════ */
+const canvas=document.getElementById('bgCanvas');
+const ctx=canvas.getContext('2d');
+let particles=[];
+function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+function initParticles(){
+  particles=[];
+  const n=Math.floor((canvas.width*canvas.height)/14000);
+  const cols=['#6c5ce7','#00cec9','#fd79a8','#00b894','#fdcb6e','#ff6b35'];
+  for(let i=0;i<n;i++) particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.4+0.3,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,a:Math.random()*.4+.07,col:cols[Math.floor(Math.random()*cols.length)]});
+}
+function drawParticles(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  particles.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=p.col;ctx.globalAlpha=p.a;ctx.fill();
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0||p.x>canvas.width)p.vx*=-1;
+    if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  });
+  ctx.globalAlpha=1;
+  for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++){
+    const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,d=Math.sqrt(dx*dx+dy*dy);
+    if(d<90){ctx.beginPath();ctx.strokeStyle=particles[i].col;ctx.globalAlpha=(1-d/90)*.045;ctx.lineWidth=.5;ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.stroke();}
+  }
+  ctx.globalAlpha=1;
+  requestAnimationFrame(drawParticles);
+}
+resizeCanvas();initParticles();drawParticles();
+window.addEventListener('resize',()=>{resizeCanvas();initParticles();});
+
+/* ═══════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════ */
+let cx=0,cy=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY;const c=document.getElementById('cur');c.style.left=cx+'px';c.style.top=cy+'px';});
+(function animRing(){rx+=(cx-rx)*.12;ry+=(cy-ry)*.12;const r=document.getElementById('cur-ring');r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.addEventListener('mouseover',e=>{document.body.classList.toggle('cH',!!e.target.closest('button,.tc,.nav-item,.feat-card,a,input,textarea,select'));});
+document.addEventListener('mousedown',()=>document.body.classList.add('cC'));
+document.addEventListener('mouseup',()=>document.body.classList.remove('cC'));
+
+/* TEMP SLIDER */
+document.getElementById('tempSlider').addEventListener('input',function(){
+  document.getElementById('tempVal').textContent=(this.value/100).toFixed(2);
+});
+
+/* TYPING */
+function heroTyping(){
+  const words=['SUPERPOWER.','DUAL ENGINE.','SECRET WEAPON.','UNFAIR ADVANTAGE.','SHORTCUT.','BEAST MODE.'];
+  let wi=0,ci=0,del=false;
+  const el=document.getElementById('heroTyping');
+  function tick(){
+    const w=words[wi];
+    if(!del){el.textContent=w.slice(0,++ci);if(ci===w.length){del=true;setTimeout(tick,1800);return;}}
+    else{el.textContent=w.slice(0,--ci);if(ci===0){del=false;wi=(wi+1)%words.length;setTimeout(tick,400);return;}}
+    setTimeout(tick,del?55:85);
+  }
+  tick();
+}
+
+/* HISTORY */
+function addToHistory(name,emoji,preview,engine){
+  history.unshift({name,emoji,preview,engine,time:Date.now()});
+  if(history.length>30)history=history.slice(0,30);
+  localStorage.setItem('nxs_history',JSON.stringify(history));
+  renderHistory();
+}
+let histOpen=false;
+function toggleHistory(){histOpen=!histOpen;document.getElementById('historyList').classList.toggle('open',histOpen);document.getElementById('histArrow').textContent=histOpen?'▴':'▾';if(histOpen)renderHistory();}
+function renderHistory(){
+  const list=document.getElementById('historyList');
+  if(!history.length){list.innerHTML='<div class="history-item" style="opacity:.5;cursor:default">No history yet</div>';return;}
+  list.innerHTML=history.map(h=>`<div class="history-item ${h.engine==='grok'?'grok-hist':''}">${h.engine==='grok'?'🔥':'⚡'} ${h.emoji} ${h.name}</div>`).join('');
+}
+
+/* SIDEBAR & NAV */
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sideOverlay').classList.toggle('show');}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sideOverlay').classList.remove('show');}
+function toggleFavView(){if(showFavsOnly)setNav('all',document.querySelector('.nav-item[data-cat="all"]'));else setNav('favorites',document.querySelector('.nav-item[data-cat="favorites"]'));}
+function updateFavCount(){document.getElementById('nc-fav').textContent=favorites.length;document.getElementById('nc-fav2').textContent=favorites.length;document.getElementById('favStatCount').textContent=favorites.length;}
+
+/* SEARCH */
+function handleSearch(q){
+  searchQ=q.trim();
+  if(searchQ&&activeCat!=='all'&&activeCat!=='favorites'){activeCat='all';document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));document.querySelector('.nav-item[data-cat="all"]').classList.add('active');}
+  renderAll();
+}
+
+/* FAVORITES */
+function toggleFav(e,id){
+  e.stopPropagation();
+  const idx=favorites.indexOf(id);
+  if(idx===-1){favorites.push(id);showToast('★ Added to favorites');}
+  else{favorites.splice(idx,1);showToast('Removed from favorites');}
+  localStorage.setItem('nxs_favs',JSON.stringify(favorites));
+  updateFavCount();renderAll();
+}
+
+/* TOAST */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+/* BUILD SIDE NAV */
+function buildSideNav(){
+  const nav=document.getElementById('sideNav');
+  Object.entries(CATS).forEach(([key,cat])=>{
+    const count=TOOLS.filter(t=>t.cat===key).length;
+    const el=document.createElement('div');
+    el.className='nav-item';el.dataset.cat=key;el.id='navitem-'+key;
+    el.innerHTML=`<span class="nav-icon">${cat.icon}</span> ${cat.name} <span class="nav-count">${count}</span>`;
+    el.onclick=()=>setNav(key,el);
+    nav.appendChild(el);
+  });
+}
+
+function setNav(cat,el){
+  activeCat=cat;
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+  showFavsOnly=(cat==='favorites');
+  document.getElementById('favToggle').classList.toggle('active',showFavsOnly);
+  const lbl=cat==='all'?'All Tools':cat==='favorites'?'★ Favorites':CATS[cat]?.name||cat;
+  document.getElementById('tbTitle').innerHTML=`${lbl} <span class="tb-sub" id="tbSub"></span>`;
+  renderAll();closeSidebar();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* FEATURED */
+function buildFeatured(){
+  const strip=document.getElementById('featStrip');
+  TOOLS.filter(t=>t.feat).forEach(tool=>{
+    const cat=CATS[tool.cat];
+    const card=document.createElement('div');
+    card.className='feat-card';
+    card.style.setProperty('--cc',cat.col+'15');
+    card.innerHTML=`<span class="feat-emoji">${tool.emoji}</span><div class="feat-name">${tool.name}</div><div class="feat-cat">${cat.icon} ${cat.name}</div>`;
+    card.onclick=()=>openModal(tool);
+    strip.appendChild(card);
+  });
+}
+
+/* RENDER */
+function renderAll(){
+  const container=document.getElementById('toolSections');
+  const empty=document.getElementById('emptyState');
+  container.innerHTML='';
+  let filtered=TOOLS.filter(t=>{
+    if(showFavsOnly)return favorites.includes(t.id);
+    if(activeCat!=='all'&&t.cat!==activeCat)return false;
+    if(searchQ){const q=searchQ.toLowerCase();return t.name.toLowerCase().includes(q)||t.desc.toLowerCase().includes(q)||t.tag.toLowerCase().includes(q);}
+    return true;
+  });
+  document.getElementById('activeCount').textContent=filtered.length+' tools';
+  const sub=document.getElementById('tbSub');if(sub)sub.textContent=`— ${filtered.length} tools`;
+  if(!filtered.length){empty.classList.add('show');return;}
+  empty.classList.remove('show');
+  const groups={};
+  filtered.forEach(t=>{if(!groups[t.cat])groups[t.cat]=[];groups[t.cat].push(t);});
+  let delay=0;
+  Object.entries(groups).forEach(([cat,tools])=>{
+    const catInfo=CATS[cat];
+    const sec=document.createElement('div');
+    sec.className=`cat-section cat-${cat}`;
+    sec.innerHTML=`<div class="sec-head"><span class="sec-ico">${catInfo.icon}</span><span class="sec-name">${catInfo.name}</span><span class="sec-cnt">${tools.length}</span></div><div class="tgrid" id="tg-${cat}"></div>`;
+    container.appendChild(sec);
+    const grid=sec.querySelector(`#tg-${cat}`);
+    tools.forEach(tool=>{
+      const isFav=favorites.includes(tool.id);
+      const card=document.createElement('div');
+      card.className='tc';card.dataset.cat=cat;
+      card.style.animationDelay=(delay*18)+'ms';delay++;
+      card.innerHTML=`
+        <div class="tc-shimmer"></div>
+        <div class="tc-top">
+          <span class="tc-emoji">${tool.emoji}</span>
+          <button class="tc-fav-btn ${isFav?'faved':''}" onclick="toggleFav(event,'${tool.id}')">${isFav?'★':'☆'}</button>
+        </div>
+        <div class="tc-name">${tool.name}</div>
+        <div class="tc-desc">${tool.desc}</div>
+        <div class="tc-foot">
+          <span class="tc-tag">#${tool.tag}</span>
+          <span class="tc-arrow">→</span>
+        </div>`;
+      card.onclick=(e)=>{if(!e.target.classList.contains('tc-fav-btn'))openModal(tool);};
+      grid.appendChild(card);
+    });
+  });
+}
+
+/* KEYBOARD */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if((e.metaKey||e.ctrlKey)&&e.key==='k'){document.getElementById('sideSearch').focus();e.preventDefault();}
+});
+
+/* INIT */
+window.onload=()=>{
+  if(claudeApiKey){
+    document.getElementById('claudeApiField').value='•'.repeat(16);
+    document.getElementById('claudeApiStatus').className='sb-api-status ok';
+    document.getElementById('claudeApiStatus').innerHTML='<span class="dot"></span> Claude Connected ✓';
+  }
+  if(grokApiKey){
+    document.getElementById('grokApiField').value='•'.repeat(16);
+    document.getElementById('grokApiStatus').className='sb-api-status ok';
+    document.getElementById('grokApiStatus').innerHTML='<span class="dot"></span> Grok Connected ✓';
+  }
+  if(!claudeApiKey && !grokApiKey){
+    document.getElementById('heroNudge').classList.add('show');
+  }
+  updateTopbarBadge();
+  switchEngine(currentEngine);
+  updateEngineLabel();
+  
+  document.getElementById('totalStat').textContent=TOOLS.length+'+';
+  document.getElementById('nc-all').textContent=TOOLS.length;
+  document.getElementById('reqCount').textContent=reqCount;
+  updateFavCount();
+  buildSideNav();
+  buildFeatured();
+  renderAll();
+  heroTyping();
+};
+
+function saveGrokKey(){
+  const key = document.getElementById('grokApiField').value.trim();
+  if(!key){ alert("Enter valid API key"); return; }
+  grokApiKey = key;
+  localStorage.setItem('nxs_api_grok', key);
+  const status = document.getElementById('grokApiStatus');
+  status.classList.add('ok');
+  status.innerHTML = '<span class="dot"></span> Grok Connected';
+}
+
+
+async function callGrokAPI(prompt){
+  try{
+    const res = await fetch("https://api.x.ai/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": "Bearer " + grokApiKey
+      },
+      body: JSON.stringify({
+        model: selectedGrokModel || "grok-3-mini",
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await res.json();
+    return data.choices?.[0]?.message?.content || "Error";
+  }catch(e){
+    return "Error: " + e.message;
+  }
+}
+
+</script>
+</body>
+</html>
